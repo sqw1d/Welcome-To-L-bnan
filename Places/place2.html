@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Byblos - L'bnan</title>
+    <link rel="stylesheet" href="../navBar.css">
+    <link rel="icon" type="image/x-icon" href="Image/Gelato_Page_Link-removebg-preview.png">
+    <link rel="stylesheet" href="place1.css">
+    <link rel="stylesheet" href="place1.css">
+</head>
+<body>
+   <nav class="site-nav" aria-label="Main navigation">
+    <a href="home.html" class="nav-brand">
+        <img src="Image/Gelato_Page_Link-removebg-preview.png" alt="L'bnan logo" class="nav-logo">
+        <span>L'bnan</span>
+    </a>
+
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation">
+        &#9776;
+    </button>
+
+   <ul class="nav-links" id="navMenu">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="history.html">History</a></li>
+        <li><a href="places.html"class="active">Places</a></li>
+        <li><a href="animation.html">Animation</a></li>
+        <li><a href="aboutUs.html">About Us</a></li>
+        <li><a href="contactUs.html">Contact Us</a></li>
+    </ul>
+</nav>
+
+    <div class="hero-image-container">
+        <img src="../Image/byblos.png" alt="Byblos" class="hero-img">
+    </div>
+
+    <div class="title-box">
+        <h1>Byblos</h1>
+        <p class="subtitle">One of the oldest continuously inhabited cities in the world</p>
+    </div>
+
+    <main class="page-content">
+        <section class="activities-section">
+            <h2>Activities</h2>
+            <div class="activities-list">
+                <a href="#" class="activity-box">
+                    <div class="activity-details">
+                        <h3>Byblos Castle & Crusader Citadel</h3>
+                        <p>Explore medieval fortifications built by the Crusaders overlooking the Mediterranean.</p>
+                    </div>
+                    <div class="activity-rating"><span class="stars">★★★★★</span><span class="score">4.9</span></div>
+                </a>
+                <a href="#" class="activity-box">
+                    <div class="activity-details">
+                        <h3>Stroll through Byblos Old Souk</h3>
+                        <p>Shop for traditional crafts, local souvenirs, and dine in historic alleyways.</p>
+                    </div>
+                    <div class="activity-rating"><span class="stars">★★★★☆</span><span class="score">4.7</span></div>
+                </a>
+                <a href="#" class="activity-box">
+                    <div class="activity-details">
+                        <h3>Visit Byblos Fishing Harbor</h3>
+                        <p>Relax by the ancient port where Phoenician sailors once launched ships millennia ago.</p>
+                    </div>
+                    <div class="activity-rating"><span class="stars">★★★★★</span><span class="score">4.8</span></div>
+                </a>
+            </div>
+        </section>
+
+        <section class="months-section">
+            <h2>Recommended Months to Visit</h2>
+            <div class="months-table-container">
+                <table class="months-table">
+                    <tr>
+                        <td class="deactivated">Jan</td><td class="deactivated">Feb</td><td class="activated">Mar</td>
+                        <td class="activated">Apr</td><td class="activated">May</td><td class="activated">Jun</td>
+                        <td class="activated">Jul</td><td class="activated">Aug</td><td class="activated">Sep</td>
+                        <td class="activated">Oct</td><td class="activated">Nov</td><td class="deactivated">Dec</td>
+                    </tr>
+                    <tr class="month-labels">
+                        <td>Jan</td><td>Feb</td><td>Mar</td><td>Apr</td><td>May</td><td>Jun</td>
+                        <td>Jul</td><td>Aug</td><td>Sep</td><td>Oct</td><td>Nov</td><td>Dec</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+        <div class="seasonal-advice-box">
+                <div class="advice-column pros">
+                    <h4>Why visit in Active Months (Mar–Nov)?</h4>
+                    <p>Ideal conditions for exploring the open-air Crusader Castle and ancient harbor. Spring brings blooming historical grounds, summer brings bustling outdoor dining in the old souks, and autumn offers a mild, pleasant breeze right by the Mediterranean.</p>
+                </div>
+                <div class="advice-column cons">
+                    <h4>What to expect in Non-Ideal Months (Dec–Feb)?</h4>
+                    <p><strong>The Trade-offs:</strong> Winter brings chilly winds off the sea and heavy rain, making it unpleasant to walk the open stone ruins of the citadel. Many harbor shops close down early. 
+                    <br><br><em>The Silver Lining:</em> Peaceful, atmospheric walks through the covered historical souks with quiet, crowd-free local dining.</p>
+                </div>
+            </div>
+
+        <section class="map-section">
+            <h2>Byblos Activity Map</h2>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13233.1!2d35.65!3d34.12!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zQsOdeWJsb3M!5e0!3m2!1sen!2sus!4v1" width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </section>
+    </main>
+    <button
+  type="button"
+  class="save-trip-btn"
+  data-trip-id="byblos-castle"
+  data-trip-title="Byblos Castle"
+  data-trip-city="Byblos"
+  data-trip-url="byblos.html#byblos-castle"
+>
+  Save to Trip
+</button>
+
+<script src="trips.js" defer></script>
+
+    <footer class="reviews-footer">
+        <div class="reviews-container">
+            <h2>Top Reviews for Byblos</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <p class="review-text">"Stepping into the old souk feels like walking straight back through history. Absolutely magical atmosphere."</p>
+                    <span class="reviewer">- Elias K.</span><span class="review-stars">★★★★★</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="nav.js" defer></script>
+</body>
+</html>

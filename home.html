@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="navBar.css">
+    <link rel="icon" type="image/x-icon" href="Image/Gelato_Page_Link-removebg-preview.png">
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+    <nav class="site-nav" aria-label="Main navigation">
+    <a href="home.html" class="nav-brand">
+        <img src="Image/Gelato_Page_Link-removebg-preview.png" alt="L'bnan logo" class="nav-logo">
+        <span>L'bnan</span>
+    </a>
+
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation">
+        &#9776;
+    </button>
+
+    <ul class="nav-links" id="navMenu">
+        <li><a href="home.html" class="active">Home</a></li>
+        <li><a href="history.html">History</a></li>
+        <li><a href="places.html">Places</a></li>
+        <li><a href="animation.html">Animation</a></li>
+        <li><a href="aboutUs.html">About Us</a></li>
+        <li><a href="contactUs.html">Contact Us</a></li>
+    </ul>
+</nav>
+
+    <!-- Hero Background Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h3>Welcome to</h3>
+            <h1>L'bnan</h1>
+
+            <div class="search-container">
+                <form onsubmit="handleSearch(event)" class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search places, activities, history..." required>
+                    <button type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Staggered 3-Over-2 Navigation Grid -->
+    <div class="navigation-grid">
+        <!-- Top Row: 3 Cards -->
+        <div class="column item-1">
+            <a href="history.html">
+                <img src="Image/NEW HISTORY.jpeg" alt="History">
+                <div class="overlay">
+                    <div class="text">History</div>
+                </div>
+            </a>
+        </div>
+
+        <div class="column item-2">
+            <a href="animation.html">
+                <img src="Image/NEW ANIMATION.jpeg" alt="Animation">
+                <div class="overlay">
+                    <div class="text">Animation</div>
+                </div>
+            </a>
+        </div>
+
+        <div class="column item-3">
+            <a href="places.html">
+                <img src="Image/NEWPLACES.jpeg" alt="Places">
+                <div class="overlay">
+                    <div class="text">Places</div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Bottom Row: 2 Cards (Centered in the gaps) -->
+        <div class="column item-4">
+            <a href="aboutUs.html">
+                <img src="Image/NEW HOME.jpeg" alt="About Us">
+                <div class="overlay">
+                    <div class="text">About Us</div>
+                </div>
+            </a>
+        </div>
+
+        <div class="column item-5">
+            <a href="contactUs.html">
+                <img src="Image/NEW CONTACT.jpeg" alt="Contact Us">
+                <div class="overlay">
+                    <div class="text">Contact Us</div>
+                </div>
+            </a>
+        </div>
+    </div>
+<script src="nav.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+.places-grid {
+  display: grid;
+  /* Exactly 3 equal columns across the screen */
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 30px;
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+/* Individual Card Box */
+.place-card {
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.place-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.place-card a {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.place-card img {
+  width: 100%;
+  height: 200px; /* Uniform image height */
+  object-fit: cover;
+  display: block;
+}
+
+.place-info {
+  padding: 18px 20px;
+  text-align: left;
+}
+
+.place-info h3 {
+  margin: 0 0 6px 0;
+  font-size: 20px;
+  color: #222;
+}
+
+.place-info p {
+  margin: 0;
+  font-size: 14px;
+  color: #666;
+  font-weight: 500;
+}
+
+/* Responsive check: If viewed on a smaller tablet/phone screen, 
+   it safely switches to 2 columns or 1 column so nothing gets squished */
+@media (max-width: 768px) {
+  .places-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .places-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.save-trip-btn {
+  padding: 8px 16px;
+  border: 1.5px solid #c01616;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: #c01616;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.save-trip-btn:hover {
+  background-color: #fdf2f2;
+}
+
+.save-trip-btn.saved {
+  background-color: #c01616;
+  color: #ffffff;
+}
+
+.saved-trips-section {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px 24px;
+  background: #ffffff;
+  border: 1px solid #e6e6e6;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.saved-trips-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.saved-trip-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.saved-trip-item:last-child {
+  border-bottom: none;
+}
+
+.saved-trip-item a {
+  color: #222;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.saved-trip-item a:hover {
+  color: #c01616;
+}
+
+.trip-city {
+  margin-right: auto;
+  font-size: 13px;
+  color: #666;
+}
+
+.remove-trip-btn,
+.clear-trips-btn {
+  padding: 6px 12px;
+  border: 1px solid #dcdcdc;
+  border-radius: 8px;
+  background: #f8f8f8;
+  color: #333;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.remove-trip-btn:hover,
+.clear-trips-btn:hover {
+  background: #eee;
+}
+
+.trip-empty {
+  color: #666;
+  font-size: 14px;
+  margin: 0;
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="navBar.css">
+    <link rel="icon" type="image/x-icon" href="Image/Gelato_Page_Link-removebg-preview.png">
+    <link rel="stylesheet" href="contact.css">
+</head>
+<body>
+    <nav class="site-nav" aria-label="Main navigation">
+    <a href="home.html" class="nav-brand">
+        <img src="Image/Gelato_Page_Link-removebg-preview.png" alt="L'bnan logo" class="nav-logo">
+        <span>L'bnan</span>
+    </a>
+
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation">
+        &#9776;
+    </button>
+
+    <ul class="nav-links" id="navMenu">
+        <li><a href="home.html" >Home</a></li>
+        <li><a href="history.html">History</a></li>
+        <li><a href="places.html">Places</a></li>
+        <li><a href="animation.html">Animation</a></li>
+        <li><a href="aboutUs.html">About Us</a></li>
+        <li><a href="contactUs.html"class="active">Contact Us</a></li>
+    </ul>
+</nav>
+
+    <div class="container">
+  <form action="contactSub.php">
+
+    <label for="fname">First Name</label>
+    <input type="text" id="fname" name="firstname" placeholder="Your name..">
+
+    <label for="lname">Last Name</label>
+    <input type="text" id="lname" name="lastname" placeholder="Your last name..">
+
+    <label for="country">Country</label>
+    <select id="country" name="country">
+      <option value="malaysia">Malaysia</option>
+      <option value="lebanon">Lebanon</option>
+      <option value="other">Other</option>
+    </select>
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" placeholder="Enter your email..">
+
+    <label for="subject">Subject</label>
+    <textarea id="subject" name="subject" placeholder="Write something.." style="height:200px"></textarea>
+
+    <input type="submit" value="Submit">
+
+  </form>
+</div>
+<script src="nav.js" defer></script>
+</body>
+</html>

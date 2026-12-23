@@ -1,0 +1,202 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* --- Hero Background Section --- */
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: clamp(380px, 60vh, 640px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.55)),
+    url('Image/BG\ IMAGE\ 3.jpg');
+  background-size: cover;
+  background-position: center bottom; /* Anchors the lower portion of the image */
+  background-repeat: no-repeat;
+  padding: 60px 20px;
+}
+
+.hero-content {
+  width: 100%;
+  max-width: 750px;
+}
+
+.hero h3 {
+  color: #f5f5f5;
+  margin: 0 0 6px 0;
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.75);
+}
+
+.hero h1 {
+  color: #ffffff;
+  margin: 0 0 30px 0;
+  font-size: 72px;
+  font-weight: 700;
+  text-shadow: 0 5px 18px rgba(0, 0, 0, 0.8), 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* --- Pill Search Bar inside Hero --- */
+.search-container {
+  text-align: center;
+  margin: 0 auto;
+}
+
+.search-box {
+  display: inline-flex;
+  align-items: center;
+  width: 100%;
+  max-width: 520px;
+  background: #ffffff;
+  border: 2px solid transparent;
+  border-radius: 35px;
+  padding: 6px 6px 6px 22px;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.search-box:focus-within {
+  border-color: #c01616;
+  box-shadow: 0 8px 28px rgba(192, 22, 22, 0.3);
+}
+
+#searchInput {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 16px;
+  width: 100%;
+  padding: 8px 0;
+  color: #333;
+}
+
+#searchInput::placeholder {
+  color: #888;
+}
+
+.search-box button {
+  background-color: #c01616;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 10px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.1s;
+  white-space: nowrap;
+}
+
+.search-box button:hover {
+  background-color: #a01212;
+}
+
+.search-box button:active {
+  transform: scale(0.98);
+}
+
+/* --- Staggered 3-Over-2 Navigation Grid --- */
+.navigation-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr); /* 6 sub-columns lets us stagger cleanly */
+  gap: 30px;
+  max-width: 1050px; /* Keeps the icons large and prominent */
+  width: 100%;
+  margin: 60px auto;
+  padding: 0 20px;
+}
+
+.column {
+  position: relative;
+  width: 100%;
+}
+
+/* Top Row: 3 equal items */
+.item-1 { grid-column: 1 / span 2; grid-row: 1; }
+.item-2 { grid-column: 3 / span 2; grid-row: 1; }
+.item-3 { grid-column: 5 / span 2; grid-row: 1; }
+
+/* Bottom Row: 2 items sitting directly between the top 3 */
+.item-4 { grid-column: 2 / span 2; grid-row: 2; }
+.item-5 { grid-column: 4 / span 2; grid-row: 2; }
+
+/* Larger, uniform image cards */
+.column img {
+  display: block;
+  width: 100%;
+  height: 260px;      /* Adjust height to make cards taller or shorter */
+  object-fit: cover;  /* Prevents stretching across different image sizes */
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* Overlay & Hover Effect */
+.overlay {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  opacity: 0;
+  transition: 0.4s ease;
+  background-color: rgba(192, 22, 22, 0.9);
+  border-radius: 12px;
+}
+
+.column:hover .overlay {
+  opacity: 1;
+}
+
+.text {
+  color: white;
+  font-size: 24px;
+  font-weight: 600;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: 90%;
+}
+
+/* --- Responsive Fallback for Mobile --- */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 48px;
+  }
+
+  .navigation-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  /* Reset staggered placement on small screens */
+  .item-1, .item-2, .item-3, .item-4, .item-5 {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  /* Center the 5th card on mobile */
+  .item-5 {
+    grid-column: 1 / -1;
+    max-width: 50%;
+    justify-self: center;
+  }
+
+  .column img {
+    height: 180px;
+  }
+}
