@@ -9,21 +9,34 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  const currentPage = window.location.pathname.split("/").pop() || "home.html";
+  // Normalize current URL (handles clean URLs like /history and subfolders)
+  const rawPath = window.location.pathname.toLowerCase();
+  const currentSlug = rawPath
+    .split("/")
+    .filter(Boolean)
+    .pop()
+    ?.replace(".html", "") || "home";
+
   const destinationPages = new Set([
-    "beirut.html",
-    "byblos.html",
-    "baalbek.html",
-    "tripoli.html",
-    "anjar.html",
-    "chouf.html",
+    "beirut",
+    "byblos",
+    "baalbek",
+    "tripoli",
+    "anjar",
+    "chouf",
   ]);
 
   document.querySelectorAll(".nav-links a").forEach((link) => {
-    const href = link.getAttribute("href");
+    const href = (link.getAttribute("href") || "").toLowerCase();
+    const linkSlug = href
+      .split("/")
+      .filter(Boolean)
+      .pop()
+      ?.replace(".html", "") || "home";
+
     const isMatch =
-      href === currentPage ||
-      (href === "places.html" && destinationPages.has(currentPage));
+      linkSlug === currentSlug ||
+      (linkSlug === "places" && destinationPages.has(currentSlug));
 
     link.classList.toggle("active", isMatch);
     if (isMatch) {

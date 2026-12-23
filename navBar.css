@@ -64,6 +64,8 @@
 .nav-links a.active {
   background-color: #c01616;
   color: #ffffff;
+  font-weight: bold;
+  border-bottom: 2px solid currentColor;
 }
 
 /* Mobile Menu Toggle (hidden on desktop) */
