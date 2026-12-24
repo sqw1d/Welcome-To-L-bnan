@@ -1,0 +1,345 @@
+:root {
+  --bg-sandstone: #FAF7F2;
+  --surface-card: #FFFFFF;
+  --ink-stone: #1F2421;
+  --ink-muted: #5A625E;
+  --cedar-green: #1B4D3E;
+  --cedar-green-dark: #12362B;
+  --terracotta: #B84A39;
+  --med-blue: #2A6F97;
+  --border-sand: #E6DDD0;
+}
+
+body.lbnan-culture {
+  background-color: var(--bg-sandstone);
+  color: var(--ink-stone);
+  font-family: "Poppins", system-ui, -apple-system, Arial, sans-serif;
+  font-stretch: normal;
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-rendering: optimizeLegibility;
+}
+
+/* Prevent stretched/warped English text across L'bnan pages */
+body.lbnan-culture h1,
+body.lbnan-culture h2,
+body.lbnan-culture h3,
+body.lbnan-culture h4,
+body.lbnan-culture p,
+body.lbnan-culture a,
+body.lbnan-culture span,
+body.lbnan-culture li,
+body.lbnan-culture button,
+body.lbnan-culture input,
+body.lbnan-culture textarea {
+  font-stretch: normal;
+  letter-spacing: normal;
+  word-spacing: normal;
+  transform: none;
+}
+
+body.lbnan-culture h1,
+body.lbnan-culture h2,
+body.lbnan-culture h3,
+body.lbnan-culture h4 {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+/* Keep small-caps accents slightly tracked, not stretched */
+.baalbek-lintel span {
+  letter-spacing: 0.14em;
+}
+
+/* Bilingual headings */
+.bilingual-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.bilingual-heading h1,
+.bilingual-heading h2 {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  color: var(--cedar-green);
+}
+
+.arabic-tag {
+  font-family: "Amiri", serif;
+  font-size: 1.5rem;
+  color: var(--terracotta);
+  direction: rtl;
+}
+
+/* Pill-shaped search bar */
+.lbnan-search-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--surface-card);
+  border: 1.5px solid var(--border-sand);
+  border-radius: 999px;
+  padding: 0.35rem 0.45rem 0.35rem 1.15rem;
+  box-shadow: 0 8px 24px rgba(27, 77, 62, 0.08);
+  max-width: 520px;
+  width: 100%;
+}
+
+.lbnan-search-pill:focus-within {
+  border-color: var(--cedar-green);
+  box-shadow: 0 0 0 3px rgba(27, 77, 62, 0.15);
+}
+
+.lbnan-search-pill input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.98rem;
+  color: var(--ink-stone);
+}
+
+.lbnan-search-pill button {
+  border: none;
+  border-radius: 999px;
+  background: var(--cedar-green);
+  color: #FFFFFF;
+  padding: 0.65rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.lbnan-search-pill button:hover {
+  background: var(--terracotta);
+}
+
+/* Levantine geometric tile divider */
+.tile-divider {
+  height: 14px;
+  width: 100%;
+  margin: 2.5rem 0;
+  opacity: 0.45;
+  background-color: var(--cedar-green);
+  background-image:
+    linear-gradient(135deg, var(--bg-sandstone) 25%, transparent 25%),
+    linear-gradient(225deg, var(--bg-sandstone) 25%, transparent 25%),
+    linear-gradient(45deg, var(--bg-sandstone) 25%, transparent 25%),
+    linear-gradient(315deg, var(--bg-sandstone) 25%, var(--terracotta) 25%);
+  background-position: 14px 0, 14px 0, 0 0, 0 0;
+  background-size: 14px 14px;
+  background-repeat: repeat;
+}
+
+/* Destination grid (shared baseline; pages can override card frames) */
+.places-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .places-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .places-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.place-card__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.place-card__title {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  color: var(--cedar-green-dark);
+}
+
+.place-card__arabic {
+  font-family: "Amiri", serif;
+  font-size: 1.25rem;
+  color: var(--terracotta);
+}
+
+.place-card__badge {
+  align-self: flex-start;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--med-blue);
+  background: rgba(42, 111, 151, 0.1);
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+}
+
+/* Word of the day card */
+.phrase-card {
+  background: linear-gradient(135deg, #FFFFFF 0%, #F4EFE6 100%);
+  border-left: 5px solid var(--terracotta);
+  border-radius: 14px;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.phrase-card__arabic {
+  font-family: "Amiri", serif;
+  font-size: 2rem;
+  color: var(--cedar-green);
+}
+
+.phrase-card__btn {
+  border: 1px solid var(--cedar-green);
+  background: transparent;
+  color: var(--cedar-green);
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.phrase-card__btn:hover {
+  background: var(--cedar-green);
+  color: #FFFFFF;
+}
+
+/* Destination "What to Eat Here" strip */
+.eat-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  background: #FFFFFF;
+  border: 1px dashed var(--terracotta);
+  border-radius: 14px;
+}
+
+.eat-strip__label {
+  font-weight: 700;
+  color: var(--terracotta);
+  margin-right: 0.25rem;
+}
+
+.eat-chip {
+  background: rgba(27, 77, 62, 0.08);
+  color: var(--cedar-green-dark);
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+/* Architectural Lebanese Arch with 3 Pillars on Each Side (Home) */
+.navigation-grid .column {
+  position: relative;
+  padding: 18px 26px 14px;
+  background: var(--surface-card);
+  border: 2px solid var(--terracotta);
+  border-radius: 170px 170px 10px 10px;
+  box-shadow:
+    inset 0 12px 0 0 #E6DDD0,
+    inset 0 -10px 0 0 #1B4D3E,
+    inset 0 0 0 2px #B84A39,
+    0 12px 26px rgba(27, 77, 62, 0.16);
+  overflow: visible;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.navigation-grid .column:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    inset 0 12px 0 0 #D4C8B4,
+    inset 0 -10px 0 0 #B84A39,
+    inset 0 0 0 2px #1B4D3E,
+    0 18px 34px rgba(27, 77, 62, 0.24);
+}
+
+.navigation-grid .column::before,
+.navigation-grid .column::after {
+  content: "";
+  position: absolute;
+  top: 44%;
+  bottom: 10px;
+  width: 20px;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    linear-gradient(
+      90deg,
+      #1B4D3E 0%, #2D6E59 12%, #12362B 26%,
+      #FAF7F2 26%, #FAF7F2 35%,
+      #B84A39 35%, #D96B5A 48%, #8F3426 62%,
+      #FAF7F2 62%, #FAF7F2 71%,
+      #1B4D3E 71%, #2D6E59 84%, #12362B 100%
+    );
+  border-top: 5px solid #E6DDD0;
+  border-bottom: 5px solid #E6DDD0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+.navigation-grid .column::before {
+  left: 3px;
+  border-radius: 2px 2px 0 0;
+}
+
+.navigation-grid .column::after {
+  right: 3px;
+  border-radius: 2px 2px 0 0;
+}
+
+.navigation-grid .column a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+  z-index: 1;
+}
+
+.navigation-grid .arch-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 150px 150px 6px 6px;
+  border: 4px solid #1B4D3E;
+  box-shadow:
+    0 0 0 3px #FAF7F2,
+    0 0 0 5px #B84A39,
+    inset 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+.navigation-grid .arch-media img,
+.navigation-grid .arch-media .overlay {
+  border-radius: 145px 145px 4px 4px;
+}
+
+.navigation-grid .arch-media img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.navigation-grid .column:hover .arch-media img {
+  transform: scale(1.03);
+}
+
+.navigation-grid .arch-desc {
+  margin: 0;
+  padding: 0.85rem 0.45rem 0.75rem;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+  text-align: center;
+}

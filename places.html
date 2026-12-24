@@ -6,9 +6,12 @@
     <title>Document</title>
     <link rel="stylesheet" href="navBar.css">
     <link rel="icon" type="image/x-icon" href="Image/Gelato_Page_Link-removebg-preview.png">
+    <link rel="stylesheet" href="culture-theme.css">
     <link rel="stylesheet" href="places.css">
+    
 </head>
-<body>
+<body class="lbnan-culture places-page">
+    
     <nav class="site-nav" aria-label="Main navigation">
     <a href="home.html" class="nav-brand">
         <img src="Image/Gelato_Page_Link-removebg-preview.png" alt="L'bnan logo" class="nav-logo">
@@ -29,7 +32,10 @@
     </ul>
 </nav>
 
-    <h1 style="text-align: center;">6 Historical Regions</h1>
+    <header class="places-header">
+    <h1>Historical Regions in Lebanon</h1>
+    <p class="arabic-subtitle">الأماكن</p>
+</header>
 
     <div class="places-grid">
     <!-- Place 1 -->
@@ -39,6 +45,7 @@
             <div class="place-info">
                 <h3>Beirut</h3>
                 <p>5 Activities Available</p>
+                <span class="stamp-tag">LIBAN · لبنان</span>
             </div>
         </a>
     </div>
@@ -50,6 +57,7 @@
             <div class="place-info">
                 <h3>Byblos</h3>
                 <p>3 Activities Available</p>
+                <span class="stamp-tag">LIBAN · لبنان</span>
             </div>
         </a>
     </div>
@@ -61,6 +69,7 @@
             <div class="place-info">
                 <h3>Baalbek</h3>
                 <p>4 Activities Available</p>
+                <span class="stamp-tag">LIBAN · لبنان</span>
             </div>
         </a>
     </div>
@@ -72,6 +81,7 @@
             <div class="place-info">
                 <h3>Tripoli</h3>
                 <p>3 Activities Available</p>
+                <span class="stamp-tag">LIBAN · لبنان</span>
             </div>
         </a>
     </div>
@@ -83,6 +93,7 @@
             <div class="place-info">
                 <h3>Anjar</h3>
                 <p>4 Activities Available</p>
+                <span class="stamp-tag">LIBAN · لبنان</span>
             </div>
         </a>
     </div>
@@ -94,19 +105,38 @@
             <div class="place-info">
                 <h3>Chouf</h3>
                 <p>6 Activities Available</p>
+                <span class="stamp-tag">LIBAN · لبنان</span>
             </div>
         </a>
     </div>
 </div>
-<section class="saved-trips-section">
-  <div class="saved-trips-header">
-    <h2>My Saved Trip</h2>
-    <button type="button" id="clearTripsBtn" class="clear-trips-btn">Clear All</button>
-  </div>
-  <div id="savedTripsList"></div>
+<div class="places-tabs" role="tablist" aria-label="Places views">
+    <button type="button" id="tabExplore" class="places-tab-btn is-active" role="tab" aria-selected="true">
+        All Destinations · الوجهات
+    </button>
+    <button type="button" id="tabBookmarks" class="places-tab-btn" role="tab" aria-selected="false">
+        Bookmarks · المفضلة (<span id="bookmarksCount">0</span>)
+    </button>
+</div>
+
+<section id="bookmarksPanel" class="bookmarks-panel lbnan-bookmarks-panel" hidden>
+    <div class="bookmarks-header">
+        <div>
+            <p class="bookmarks-kicker">دفتر الرحلة · TRAVEL LEDGER</p>
+            <h2>Bookmarks</h2>
+            <p class="bookmarks-subtitle">Saved activities from Beirut, Byblos, Baalbek, Tripoli, Anjar, and Chouf.</p>
+        </div>
+        <button type="button" id="clearBookmarksBtn" class="clear-bookmarks-btn">Clear All</button>
+    </div>
+    <ul id="bookmarksList" class="bookmarks-list"></ul>
 </section>
+
+<div id="explorePanel">
+    <!-- Your existing places cards / grid stay here -->
+</div>
 
 <script src="trips.js" defer></script>
 <script src="nav.js" defer></script>
+<script src="place-bookmarks.js" defer></script>
 </body>
 </html>

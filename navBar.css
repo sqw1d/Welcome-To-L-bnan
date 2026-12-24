@@ -60,14 +60,13 @@
   background-color: #f4f4f4;
   color: #c01616;
 }
-
-.nav-links a.active {
-  background-color: #c01616;
-  color: #ffffff;
-  font-weight: bold;
-  border-bottom: 2px solid currentColor;
+.nav-links a.active,
+.nav-links a[aria-current="page"] {
+  background-color: rgba(27, 77, 62, 0.14);
+  color: var(--cedar-green, #1B4D3E);
+  font-weight: 600;
+  border-bottom: 2px solid var(--terracotta, #B84A39);
 }
-
 /* Mobile Menu Toggle (hidden on desktop) */
 .nav-toggle {
   display: none;

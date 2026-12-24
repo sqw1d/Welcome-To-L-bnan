@@ -1,63 +1,185 @@
-.history-grid {
-  display: grid;
-  /* Exactly 3 equal columns across the screen */
-  grid-template-columns: repeat(3, 1fr); 
-  gap: 30px;
-  max-width: 1100px;
-  margin: 40px auto;
+/* Warm museum gallery wall background */
+body.history-page {
+  background-color: #FAF7F2;
+  color: #1F2421;
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+.history-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 40px auto 10px;
   padding: 0 20px;
 }
 
-/* Individual Card Box */
+.history-header h1 {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 2.5rem;
+  color: #1B4D3E;
+  letter-spacing: 0.02em;
+}
+
+.history-header .arabic-subtitle {
+  margin: 6px 0 10px;
+  font-family: "Amiri", serif;
+  font-size: 1.7rem;
+  color: #B84A39;
+}
+
+.history-header .history-tagline {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #5A625E;
+}
+
+.history-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px;
+  max-width: 1120px;
+  margin: 36px auto 60px;
+  padding: 0 24px;
+}
+
+/* Individual Gallery Exhibit (Frame + Plaque) */
 .history-card {
-  background: #ffffff;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background: transparent;
+  transition: transform 0.3s ease;
 }
 
 .history-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
 }
 
 .history-card a {
   text-decoration: none;
   color: inherit;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 16px;
+}
+
+.museum-frame {
+  position: relative;
+  padding: 20px;
+  /* Multi-toned antique gold leaf molding */
+  background:
+    linear-gradient(135deg, #F3D97E 0%, #B38A2A 22%, #FFF0B3 45%, #8A6518 72%, #D4AF37 100%);
+  border: 4px solid #3D2B10; /* Deep carved walnut outer rim */
+  border-radius: 2px;
+  /* Layered recessed museum bevels + warm gallery drop shadow */
+  box-shadow:
+    inset 0 2px 3px rgba(255, 248, 214, 0.85),   /* Top inner highlight */
+    inset 0 -3px 5px rgba(61, 43, 16, 0.65),     /* Bottom inner shadow */
+    inset 0 0 0 4px #6E5014,                     /* Dark recessed groove */
+    inset 0 0 0 7px #E5C158,                     /* Bright inner gold lip */
+    inset 0 0 0 12px #FAF7F2,                    /* Cream archival mat */
+    inset 0 0 0 14px #B8932B,                    /* Thin gold fillet around mat */
+    inset 0 0 14px rgba(0, 0, 0, 0.4),           /* Depth inside the mat */
+    0 14px 28px rgba(31, 36, 33, 0.28),          /* Wall shadow */
+    0 4px 8px rgba(0, 0, 0, 0.16);
+}
+
+/* Ornate filigree inner border with repeating diamond/bead pattern */
+.museum-frame::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 2px dotted #FFF2B8;
+  outline: 1px solid rgba(61, 43, 16, 0.6);
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+/* Carved gold corner medallions (all 4 corners) */
+.museum-frame::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 0 0, #FFF3B8 0, #D4AF37 5px, #5C4010 7px, transparent 8px),
+    radial-gradient(circle at 100% 0, #FFF3B8 0, #D4AF37 5px, #5C4010 7px, transparent 8px),
+    radial-gradient(circle at 0 100%, #FFF3B8 0, #D4AF37 5px, #5C4010 7px, transparent 8px),
+    radial-gradient(circle at 100% 100%, #FFF3B8 0, #D4AF37 5px, #5C4010 7px, transparent 8px);
+  background-repeat: no-repeat;
+  background-size: 16px 16px;
+  background-position: 0 0, 100% 0, 0 100%, 100% 100%;
+}
+
+/* Crisp recessed photo edge inside the gold fillet */
+.history-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
   display: block;
+  border: 2px solid #2A1D0D;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.35);
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.history-card:hover img {
+  transform: scale(1.02);
+  filter: contrast(1.04);
+}
+
+/* Subtle double-line filigree inner frame */
+.museum-frame::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(74, 53, 22, 0.55);
+  pointer-events: none;
 }
 
 .history-card img {
   width: 100%;
-  height: 200px; /* Uniform image height */
+  height: 200px;
   object-fit: cover;
   display: block;
+  border: 2px solid #2F2312;
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.25);
+  transition: transform 0.35s ease;
 }
 
+.history-card:hover img {
+  transform: scale(1.02);
+}
+
+/* Museum Plaque Caption Box Underneath the Frame */
 .history-info {
-  padding: 18px 20px;
-  text-align: left;
+  background: #FFFFFF;
+  border: 1.5px solid #D4AF37;
+  border-top: 3px solid #1B4D3E; /* Cedar green accent */
+  border-radius: 3px;
+  padding: 16px 18px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(27, 77, 62, 0.08);
+  flex: 1;
 }
 
 .history-info h3 {
   margin: 0 0 6px 0;
+  font-family: "Playfair Display", Georgia, serif;
   font-size: 20px;
-  color: #222;
+  color: #1B4D3E;
 }
 
 .history-info p {
   margin: 0;
-  font-size: 14px;
-  color: #666;
-  font-weight: 500;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #5A625E;
+  font-weight: 400;
 }
 
-/* Responsive check: If viewed on a smaller tablet/phone screen, 
-   it safely switches to 2 columns or 1 column so nothing gets squished */
+/* Responsive Columns */
 @media (max-width: 768px) {
   .history-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
   }
 }
 

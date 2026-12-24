@@ -3,58 +3,358 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="navBar.css">
+    <title>Contact Us — L'bnan</title>
     <link rel="icon" type="image/x-icon" href="Image/Gelato_Page_Link-removebg-preview.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="navBar.css">
+    <link rel="stylesheet" href="culture-theme.css">
     <link rel="stylesheet" href="contact.css">
 </head>
-<body>
+<body class="lbnan-culture contact-page">
     <nav class="site-nav" aria-label="Main navigation">
-    <a href="home.html" class="nav-brand">
-        <img src="Image/Gelato_Page_Link-removebg-preview.png" alt="L'bnan logo" class="nav-logo">
-        <span>L'bnan</span>
-    </a>
+        <a href="home.html" class="nav-brand">
+            <img src="Image/Gelato_Page_Link-removebg-preview.png" alt="L'bnan logo" class="nav-logo">
+            <span>L'bnan</span>
+        </a>
 
-    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation">
-        &#9776;
-    </button>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation">
+            &#9776;
+        </button>
 
-    <ul class="nav-links" id="navMenu">
-        <li><a href="home.html" >Home</a></li>
-        <li><a href="history.html">History</a></li>
-        <li><a href="places.html">Places</a></li>
-        <li><a href="animation.html">Animation</a></li>
-        <li><a href="aboutUs.html">About Us</a></li>
-        <li><a href="contactUs.html"class="active">Contact Us</a></li>
-    </ul>
-</nav>
+        <ul class="nav-links" id="navMenu">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="history.html">History</a></li>
+            <li><a href="places.html">Places</a></li>
+            <li><a href="animation.html">Animation</a></li>
+            <li><a href="aboutUs.html">About Us</a></li>
+            <li><a href="contactUs.html" class="active">Contact Us</a></li>
+        </ul>
+    </nav>
 
-    <div class="container">
-  <form action="contactSub.php">
+    <header class="contact-header">
+        <h1>Contact Us</h1>
+        <p class="arabic-subtitle">تواصل معنا</p>
+        <p class="contact-tagline">Send a postcard to the L'bnan creative team—questions, notes, or destination tips.</p>
+    </header>
 
-    <label for="fname">First Name</label>
-    <input type="text" id="fname" name="firstname" placeholder="Your name..">
+    <main class="contact-stage">
+        <article class="postcard" aria-label="Lebanese postcard contact form">
+            <div class="postcard-topbar">
+                <div class="airmail-banner">
+                    <span class="airmail-badge">PAR AVION · AIR MAIL</span>
+                    <span class="postcard-caption">CARTE POSTALE · LIBAN</span>
+                </div>
 
-    <label for="lname">Last Name</label>
-    <input type="text" id="lname" name="lastname" placeholder="Your last name..">
+                <div class="postcard-stamp-zone" aria-hidden="true">
+                    <div class="postmark-ring">
+                        <span>BEYROUTH</span>
+                        <span>لبنان</span>
+                    </div>
+                    <div class="cedar-stamp">
+                        <span class="stamp-country">LIBAN</span>
+                        <span class="stamp-arabic">لبنان</span>
+                        <span class="stamp-value">L'BNAN</span>
+                    </div>
+                </div>
+            </div>
 
-    <label for="country">Country</label>
-    <select id="country" name="country">
-      <option value="malaysia">Malaysia</option>
-      <option value="lebanon">Lebanon</option>
-      <option value="other">Other</option>
-    </select>
+            <div class="postcard-split">
+                <!-- Left half: Message -->
+                <section class="postcard-message-side" aria-label="Write your message">
+                    <form id="postcardForm" class="postcard-form" name="postcard" method="POST" data-netlify="true" novalidate>
+                        <input type="hidden" name="form-name" value="postcard">
 
-    <label for="email">Email</label>
-    <input type="email" id="email" name="email" placeholder="Enter your email..">
+                        <div class="field-group">
+                            <label for="senderName">From</label>
+                            <input
+                                type="text"
+                                id="senderName"
+                                name="senderName"
+                                placeholder="Your name"
+                                maxlength="60"
+                                required
+                            >
+                        </div>
 
-    <label for="subject">Subject</label>
-    <textarea id="subject" name="subject" placeholder="Write something.." style="height:200px"></textarea>
+                        <div class="field-group">
+                            <label for="senderEmail">Return Email</label>
+                            <input
+                                type="email"
+                                id="senderEmail"
+                                name="senderEmail"
+                                placeholder="you@example.com"
+                                maxlength="100"
+                                required
+                            >
+                        </div>
 
-    <input type="submit" value="Submit">
+                        <div class="field-group">
+                            <label for="topicSelect">Topic</label>
+                            <select id="topicSelect" name="topicSelect">
+                                <option value="General Inquiry">General Inquiry</option>
+                                <option value="Places & Travel">Places &amp; Travel</option>
+                                <option value="History & Culture">History &amp; Culture</option>
+                                <option value="Animation Feedback">Animation Feedback</option>
+                                <option value="Collaboration">Collaboration</option>
+                            </select>
+                        </div>
 
-  </form>
-</div>
-<script src="nav.js" defer></script>
+                        <div class="field-group">
+                            <label for="postcardMessage">Message</label>
+                            <textarea
+                                id="postcardMessage"
+                                name="postcardMessage"
+                                rows="6"
+                                placeholder="Write your note from wherever you are..."
+                                maxlength="600"
+                                required
+                            ></textarea>
+                            <div class="field-meta">
+                                <span id="charCount">0 / 600</span>
+                            </div>
+                        </div>
+
+                        <div class="postcard-actions">
+                            <button type="submit" class="send-btn">Send Postcard</button>
+                            <button type="button" id="mailtoBtn" class="secondary-btn">Open in Email App</button>
+                        </div>
+
+                        <p id="formFeedback" class="form-feedback" role="status" aria-live="polite"></p>
+                    </form>
+                </section>
+
+                <!-- Center divider + Right half: Address & Team Info -->
+                <aside class="postcard-address-side" aria-label="Recipient address and contact details">
+                    <div class="address-lines">
+                        <p class="address-heading">To · إلى</p>
+                        <p class="address-line strong">L'bnan Editorial &amp; Design Studio</p>
+                        <p class="address-line">Hamra Street, Arts &amp; Heritage Quarter</p>
+                        <p class="address-line">Beirut, Lebanon</p>
+                    </div>
+
+                    <dl class="contact-details">
+                        <div>
+                            <dt>Email</dt>
+                            <dd>
+                                <span id="studioEmail">hello@lbnan-travel.example</span>
+                                <button type="button" class="copy-btn" data-copy="hello@lbnan-travel.example">Copy</button>
+                            </dd>
+                        </div>
+                        <div>
+                            <dt>Team Leads</dt>
+                            <dd>Andrea Fayad · Preethipba · Prisha Pal</dd>
+                        </div>
+                        <div>
+                            <dt>Response</dt>
+                            <dd>Typically within 2–3 business days</dd>
+                        </div>
+                    </dl>
+                </aside>
+            </div>
+        </article>
+
+        <!-- Saved Outbox (localStorage) -->
+        <section class="outbox-section" aria-label="Sent postcards log">
+            <div class="outbox-header">
+                <h2>Sent Postcards (This Browser)</h2>
+                <button type="button" id="clearOutboxBtn" class="clear-outbox-btn">Clear Log</button>
+            </div>
+            <ul id="outboxList" class="outbox-list"></ul>
+        </section>
+    </main>
+
+    <script src="nav.js" defer></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const STORAGE_KEY = "lbnan_sent_postcards_v1";
+
+            const form = document.getElementById("postcardForm");
+            const nameInput = document.getElementById("senderName");
+            const emailInput = document.getElementById("senderEmail");
+            const topicSelect = document.getElementById("topicSelect");
+            const messageInput = document.getElementById("postcardMessage");
+            const charCount = document.getElementById("charCount");
+            const feedback = document.getElementById("formFeedback");
+            const mailtoBtn = document.getElementById("mailtoBtn");
+            const outboxList = document.getElementById("outboxList");
+            const clearOutboxBtn = document.getElementById("clearOutboxBtn");
+
+            function updateCharCount() {
+                if (!messageInput || !charCount) return;
+                charCount.textContent = `${messageInput.value.length} / ${messageInput.maxLength}`;
+            }
+
+            function loadOutbox() {
+                try {
+                    const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+                    return Array.isArray(data) ? data : [];
+                } catch {
+                    return [];
+                }
+            }
+
+            function saveOutbox(items) {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+            }
+
+            function renderOutbox() {
+                if (!outboxList) return;
+                const items = loadOutbox();
+                outboxList.innerHTML = "";
+
+                if (items.length === 0) {
+                    const empty = document.createElement("li");
+                    empty.className = "outbox-empty";
+                    empty.textContent = "No postcards sent from this browser yet.";
+                    outboxList.appendChild(empty);
+                    return;
+                }
+
+                items.forEach((entry) => {
+                    const li = document.createElement("li");
+                    li.className = "outbox-item";
+
+                    const top = document.createElement("div");
+                    top.className = "outbox-meta";
+
+                    const title = document.createElement("strong");
+                    title.textContent = `${entry.name} (${entry.topic})`;
+
+                    const date = document.createElement("span");
+                    date.textContent = entry.date;
+
+                    top.append(title, date);
+
+                    const email = document.createElement("div");
+                    email.className = "outbox-email";
+                    email.textContent = entry.email;
+
+                    const body = document.createElement("p");
+                    body.className = "outbox-body";
+                    body.textContent = entry.message;
+
+                    li.append(top, email, body);
+                    outboxList.appendChild(li);
+                });
+            }
+
+            function validateForm() {
+                const name = nameInput.value.trim();
+                const email = emailInput.value.trim();
+                const message = messageInput.value.trim();
+
+                if (!name) {
+                    nameInput.focus();
+                    return { ok: false, msg: "Please enter your name before sending." };
+                }
+                if (!email || !emailInput.checkValidity()) {
+                    emailInput.focus();
+                    return { ok: false, msg: "Please enter a valid return email address." };
+                }
+                if (!message) {
+                    messageInput.focus();
+                    return { ok: false, msg: "Please write a message on your postcard." };
+                }
+                return { ok: true, name, email, topic: topicSelect.value, message };
+            }
+
+            if (messageInput) {
+                messageInput.addEventListener("input", updateCharCount);
+                updateCharCount();
+            }
+
+            if (form) {
+                form.addEventListener("submit", async (event) => {
+                    event.preventDefault();
+                    const result = validateForm();
+                    if (!result.ok) {
+                        feedback.textContent = result.msg;
+                        feedback.className = "form-feedback is-error";
+                        return;
+                    }
+
+                    // Send to Netlify Forms
+                    try {
+                        const formData = new FormData(form);
+                        await fetch("/", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                            body: new URLSearchParams(formData).toString()
+                        });
+                    } catch {
+                        // Silently falls back to local outbox when testing offline/locally
+                    }
+
+                    const entry = {
+                        name: result.name,
+                        email: result.email,
+                        topic: result.topic,
+                        message: result.message,
+                        date: new Date().toLocaleString(undefined, {
+                            month: "short",
+                            day: "numeric",
+                            hour: "2-digit",
+                            minute: "2-digit"
+                        })
+                    };
+
+                    const outbox = loadOutbox();
+                    outbox.unshift(entry);
+                    saveOutbox(outbox.slice(0, 20));
+                    renderOutbox();
+
+                    feedback.textContent = `Postcard stamped and sent! Thank you, ${result.name}!`;
+                    feedback.className = "form-feedback is-success";
+
+                    form.reset();
+                    updateCharCount();
+                });
+            }
+
+            if (mailtoBtn) {
+                mailtoBtn.addEventListener("click", () => {
+                    const name = nameInput.value.trim() || "Visitor";
+                    const email = emailInput.value.trim();
+                    const topic = topicSelect.value;
+                    const message = messageInput.value.trim();
+                    const recipient = document.getElementById("studioEmail")?.textContent.trim() || "hello@lbnan-travel.example";
+
+                    const subject = encodeURIComponent(`[L'bnan Postcard] ${topic} — from ${name}`);
+                    const body = encodeURIComponent(
+                        `From: ${name}${email ? ` (${email})` : ""}\nTopic: ${topic}\n\n${message}`
+                    );
+                    window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+                });
+            }
+
+            if (clearOutboxBtn) {
+                clearOutboxBtn.addEventListener("click", () => {
+                    localStorage.removeItem(STORAGE_KEY);
+                    renderOutbox();
+                    feedback.textContent = "Cleared saved postcards from this browser.";
+                    feedback.className = "form-feedback";
+                });
+            }
+
+            document.querySelectorAll(".copy-btn").forEach((btn) => {
+                btn.addEventListener("click", async () => {
+                    const value = btn.getAttribute("data-copy") || "";
+                    try {
+                        await navigator.clipboard.writeText(value);
+                        const prev = btn.textContent;
+                        btn.textContent = "Copied";
+                        setTimeout(() => { btn.textContent = prev; }, 1400);
+                    } catch {
+                        feedback.textContent = `Copy manually: ${value}`;
+                        feedback.className = "form-feedback";
+                    }
+                });
+            });
+
+            renderOutbox();
+        });
+    </script>
 </body>
 </html>

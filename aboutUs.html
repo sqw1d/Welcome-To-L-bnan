@@ -3,85 +3,104 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>About Us — L'bnan</title>
     <link rel="stylesheet" href="navBar.css">
-    <link rel ="stylesheet" href="about.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="culture-theme.css">
+    <link rel="stylesheet" href="about.css">
     <link rel="icon" type="image/x-icon" href="Image/Gelato_Page_Link-removebg-preview.png">
 </head>
-<body>
+<body class="lbnan-culture about-page">
     <nav class="site-nav" aria-label="Main navigation">
-    <a href="home.html" class="nav-brand">
-        <img src="Image/Gelato_Page_Link-removebg-preview.png" alt="L'bnan logo" class="nav-logo">
-        <span>L'bnan</span>
-    </a>
+        <a href="home.html" class="nav-brand">
+            <img src="Image/Gelato_Page_Link-removebg-preview.png" alt="L'bnan logo" class="nav-logo">
+            <span>L'bnan</span>
+        </a>
 
-    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation">
-        &#9776;
-    </button>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation">
+            &#9776;
+        </button>
 
-    <ul class="nav-links" id="navMenu">
-        <li><a href="home.html" >Home</a></li>
-        <li><a href="history.html">History</a></li>
-        <li><a href="places.html">Places</a></li>
-        <li><a href="animation.html">Animation</a></li>
-        <li><a href="aboutUs.html"class="active">About Us</a></li>
-        <li><a href="contactUs.html">Contact Us</a></li>
-    </ul>
-</nav>
+        <ul class="nav-links" id="navMenu">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="history.html">History</a></li>
+            <li><a href="places.html">Places</a></li>
+            <li><a href="animation.html">Animation</a></li>
+            <li><a href="aboutUs.html" class="active">About Us</a></li>
+            <li><a href="contactUs.html">Contact Us</a></li>
+        </ul>
+    </nav>
 
     <section class="about-us-section">
-            <h1 style="text-align: center;">About Us</h1>
-            <div class="about-us-box">
-                <p>Inspired by the origin country of our group leader and our majors as creative designers, Lebnan Travel is a website dedicated to the art history and cultural locations of Lebanon.<br><br>
+        <header class="about-header">
+            <h1>About Us</h1>
+            <p class="arabic-subtitle">بعلبك · لُبْنَان</p>
+        </header>
 
-Our websites name was derived from the literal romanisation of the original name of the country from Arabic: لُبْنَان
-<br><br>
-
-Group leader Andrea has taken the lead in coding due to her previous experience in IT. She also took the role of writing about the history of the country.<br><br>
-
-Preethipba and Prisha have taken the lead in the designing and animating the art and video of the website, as well as painting the background.</p>
+        <div class="baalbek-temple-box">
+            <div class="baalbek-lintel" aria-hidden="true">
+                <span>TEMPLE OF L'BNAN</span>
             </div>
-        </section>
 
-        <div class="row">
-  <div class="column">
-    <div class="card">
-      <img src="/Image/Andrea2.jpeg" alt="Andrea" style="width:100%">
-      <div class="container">
-        <h2>Andrea Fayad</h2>
-        <p>0375071</p>
-        <p class="title">CEO &amp; Founder</p>
-        <p>Some text that describes me lorem ipsum ipsum lorem.</p>
-       
-      </div>
-    </div>
-  </div>
+            <div class="baalbek-body">
+                <div class="baalbek-pillar left" aria-hidden="true"></div>
 
-  <div class="column">
-    <div class="card">
-      <img src="Image/WhatsApp Image 2026-11-10 at 01.45.09.jpeg" alt="Preethi" style="width:100%">
-      <div class="container">
-        <h2>Preethipba A/P Selvam</h2>
-        <
-        <p class="title">Art Director</p>
-        <p>Some text that describes me lorem ipsum ipsum lorem.</p>
-    
-      </div>
-    </div>
-  </div>
+                <div class="about-us-box">
+                    <p>Inspired by the origin country of our group leader and our majors as creative designers, Lebnan Travel is a website dedicated to the art history and cultural locations of Lebanon.</p>
+                    <p>Our website's name was derived from the literal romanisation of the original name of the country from Arabic: <span class="inline-arabic">لُبْنَان</span></p>
+                    <p>Group leader Andrea has taken the lead in coding due to her previous experience in IT. She also took the role of writing about the history of the country.</p>
+                    <p>Preethipba and Prisha have taken the lead in designing and animating the art and video of the website, as well as painting the background.</p>
+                </div>
 
-  <div class="column">
-    <div class="card">
-      <img src="/Image/Prisha.jpeg" alt="Prisha" style="width:100%">
-      <div class="container">
-        <h2>Prisha Pal</h2>
-        <p class="title">Designer</p>
-        <p>Some text that describes me lorem ipsum ipsum lorem.</p>
-    
-      </div>
+                <div class="baalbek-pillar right" aria-hidden="true"></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="row">
+        <div class="column">
+            <div class="statue-card">
+                <div class="statue-niche">
+                    <img src="Image/Andrea2.jpeg" alt="Andrea Fayad">
+                </div>
+                <div class="statue-plinth">
+                    <h2>Andrea Fayad</h2>
+                    <p class="member-id">0375071</p>
+                    <p class="title">CEO &amp; Founder</p>
+                    <p class="bio">Some text that describes me lorem ipsum ipsum lorem.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="column">
+            <div class="statue-card">
+                <div class="statue-niche">
+                    <img src="Image/WhatsApp Image 2026-11-10 at 01.45.09.jpeg" alt="Preethipba A/P Selvam">
+                </div>
+                <div class="statue-plinth">
+                    <h2>Preethipba A/P Selvam</h2>
+                    <p class="title">Art Director</p>
+                    <p class="bio">Some text that describes me lorem ipsum ipsum lorem.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="column">
+            <div class="statue-card">
+                <div class="statue-niche">
+                    <img src="Image/Prisha.jpeg" alt="Prisha Pal">
+                </div>
+                <div class="statue-plinth">
+                    <h2>Prisha Pal</h2>
+                    <p class="title">Designer</p>
+                    <p class="bio">Some text that describes me lorem ipsum ipsum lorem.</p>
+                </div>
+            </div>
+        </div>
     </div>
-  </div>
-</div>
-<script src="nav.js" defer></script>
+
+    <script src="nav.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,435 @@
+body.animation-page {
+  background-color: var(--bg-sandstone, #FAF7F2);
+  color: var(--ink-stone, #1F2421);
+}
+
+.animation-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 2.5rem auto 0.5rem;
+  padding: 0 1.25rem;
+}
+
+.animation-header h1 {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  color: var(--cedar-green, #1B4D3E);
+}
+
+.animation-header .arabic-subtitle {
+  margin: 0.35rem 0 0.5rem;
+  font-family: "Amiri", serif;
+  font-size: 1.75rem;
+  color: var(--terracotta, #B84A39);
+}
+
+.animation-header .animation-tagline {
+  margin: 0;
+  color: var(--ink-muted, #5A625E);
+  font-size: 0.98rem;
+}
+
+/* Centered theater stage */
+.animation-stage {
+  max-width: 920px;
+  margin: 0 auto 4rem;
+  padding: 0 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+  overflow: visible;
+}
+
+/* Mashrabiya / Geometric Lantern Border */
+.mashrabiya-frame {
+  position: relative;
+  width: 100%;
+  padding: 36px 28px 26px;
+  border-radius: 22px 22px 16px 16px;
+  border: 3px solid #3E2718;
+  background:
+    linear-gradient(180deg, #EFE5D3 0%, #DFD0B6 48px, transparent 48px),
+    repeating-conic-gradient(
+      from 22.5deg,
+      rgba(27, 77, 62, 0.22) 0deg 45deg,
+      rgba(250, 247, 242, 0.92) 45deg 90deg,
+      rgba(184, 74, 57, 0.18) 90deg 135deg,
+      rgba(244, 236, 222, 0.95) 135deg 180deg
+    ),
+    var(--bg-sandstone, #FAF7F2);
+  background-size: 100% 100%, 36px 36px, 100% 100%;
+  box-shadow:
+    0 24px 48px rgba(27, 41, 34, 0.24),
+    0 6px 14px rgba(62, 39, 24, 0.18),
+    inset 0 2px 0 rgba(255, 252, 245, 0.9),
+    inset 0 -3px 8px rgba(62, 39, 24, 0.28),
+    inset 0 0 0 8px rgba(27, 77, 62, 0.14),
+    inset 0 0 0 11px #C89B3C;
+  overflow: visible;
+}
+
+/* Top Keystone / Lantern Crest */
+.mashrabiya-frame::before {
+  content: "❖  لبنان  ❖";
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.22rem 1.15rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #256653 0%, #143A2E 100%);
+  color: #F6E2A6;
+  border: 2px solid #C89B3C;
+  font-family: "Amiri", serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  box-shadow:
+    0 5px 12px rgba(18, 54, 43, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  z-index: 4;
+}
+
+/* Four Sculpted Brass Corner Medallions */
+.mashrabiya-frame::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 14px;
+  pointer-events: none;
+  border: 1.5px solid rgba(184, 74, 57, 0.45);
+  background:
+    radial-gradient(circle at 0 0, #F6E2A6 0 3px, #B84A39 3.5px 6px, #3E2718 6.5px 7.5px, transparent 8px),
+    radial-gradient(circle at 100% 0, #F6E2A6 0 3px, #B84A39 3.5px 6px, #3E2718 6.5px 7.5px, transparent 8px),
+    radial-gradient(circle at 0 100%, #F6E2A6 0 3px, #B84A39 3.5px 6px, #3E2718 6.5px 7.5px, transparent 8px),
+    radial-gradient(circle at 100% 100%, #F6E2A6 0 3px, #B84A39 3.5px 6px, #3E2718 6.5px 7.5px, transparent 8px);
+  background-size: 18px 18px;
+  background-repeat: no-repeat;
+  background-position: top left, top right, bottom left, bottom right;
+  z-index: 1;
+}
+
+/* Deep recessed theater screen */
+.video-shell {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: radial-gradient(circle at 50% 45%, #1D2622 0%, #0B0E0D 100%);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 3px solid #C89B3C;
+  box-shadow:
+    inset 0 8px 22px rgba(0, 0, 0, 0.72),
+    inset 0 0 0 2px #3E2718,
+    0 2px 0 rgba(255, 255, 255, 0.45);
+}
+
+.video-shell video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+/* Dedicated Volume Bar */
+.volume-bar {
+  position: relative;
+  z-index: 2;
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--bg-sandstone, #FAF7F2);
+  border: 1px solid var(--border-sand, #E6DDD0);
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.volume-btn {
+  border: none;
+  border-radius: 999px;
+  background: var(--cedar-green, #1B4D3E);
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.45rem 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.volume-btn:hover {
+  background: var(--terracotta, #B84A39);
+}
+
+.volume-label {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--cedar-green-dark, #12362B);
+}
+
+.volume-slider {
+  flex: 1;
+  min-width: 140px;
+  accent-color: var(--terracotta, #B84A39);
+  cursor: pointer;
+}
+
+.volume-readout {
+  min-width: 3.2rem;
+  text-align: right;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--ink-stone, #1F2421);
+}
+
+/* Description Plaque Below the Frame */
+.animation-description {
+  width: 100%;
+  background: var(--surface-card, #FFFFFF);
+  border: 1.5px solid var(--border-sand, #E6DDD0);
+  border-top: 4px solid var(--terracotta, #B84A39);
+  border-radius: 14px;
+  padding: 1.5rem 1.75rem;
+  box-shadow: 0 8px 22px rgba(31, 36, 33, 0.06);
+  text-align: center;
+}
+
+.animation-description h2 {
+  margin: 0 0 0.5rem;
+  font-family: "Playfair Display", Georgia, serif;
+  color: var(--cedar-green, #1B4D3E);
+  font-size: 1.5rem;
+}
+
+.animation-description p {
+  margin: 0;
+  color: var(--ink-muted, #5A625E);
+  line-height: 1.65;
+  max-width: 65ch;
+  margin-inline: auto;
+}
+
+/* Single consolidated mobile rule */
+@media (max-width: 600px) {
+  .mashrabiya-frame {
+    padding: 30px 16px 18px;
+    border-radius: 18px 18px 14px 14px;
+  }
+
+  .mashrabiya-frame::before {
+    font-size: 0.92rem;
+    padding: 0.16rem 0.85rem;
+  }
+
+  .volume-bar {
+    border-radius: 18px;
+  }
+}
+/* Like & Comments Panel */
+.community-panel {
+  width: 100%;
+  background: var(--surface-card, #FFFFFF);
+  border: 1.5px solid var(--border-sand, #E6DDD0);
+  border-top: 4px solid var(--cedar-green, #1B4D3E);
+  border-radius: 14px;
+  padding: 1.5rem 1.75rem;
+  box-shadow: 0 8px 22px rgba(31, 36, 33, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.like-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-sand, #E6DDD0);
+}
+
+.like-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.15rem;
+  border-radius: 999px;
+  border: 2px solid var(--terracotta, #B84A39);
+  background: var(--bg-sandstone, #FAF7F2);
+  color: var(--terracotta, #B84A39);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.like-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(184, 74, 57, 0.1);
+}
+
+.like-btn.is-liked {
+  background: linear-gradient(180deg, #C95746 0%, var(--terracotta, #B84A39) 100%);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(184, 74, 57, 0.25);
+}
+
+.like-count {
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(27, 77, 62, 0.12);
+  color: var(--cedar-green-dark, #12362B);
+  font-size: 0.85rem;
+}
+
+.like-btn.is-liked .like-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+}
+
+.like-status {
+  font-size: 0.92rem;
+  color: var(--ink-muted, #5A625E);
+}
+
+.comments-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+}
+
+.comments-heading h3 {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  color: var(--cedar-green, #1B4D3E);
+  font-size: 1.25rem;
+}
+
+.comment-count {
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: var(--bg-sandstone, #FAF7F2);
+  border: 1px solid var(--border-sand, #E6DDD0);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--cedar-green-dark, #12362B);
+}
+
+.comment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.comment-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.comment-input,
+.comment-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-sand, #E6DDD0);
+  background: var(--bg-sandstone, #FAF7F2);
+  color: var(--ink-stone, #1F2421);
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 0.92rem;
+}
+
+.comment-input:focus,
+.comment-textarea:focus {
+  outline: none;
+  border-color: var(--cedar-green, #1B4D3E);
+  background: #FFFFFF;
+}
+
+.comment-textarea {
+  resize: vertical;
+  min-height: 78px;
+}
+
+.comment-submit {
+  align-self: flex-start;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #256653 0%, var(--cedar-green, #1B4D3E) 100%);
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 0.55rem 1.25rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.2s ease;
+}
+
+.comment-submit:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.comments-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.comment-item {
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  background: var(--bg-sandstone, #FAF7F2);
+  border-left: 3px solid var(--terracotta, #B84A39);
+}
+
+.comment-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.35rem;
+  font-size: 0.85rem;
+}
+
+.comment-author {
+  color: var(--cedar-green-dark, #12362B);
+}
+
+.comment-time {
+  color: var(--ink-muted, #5A625E);
+}
+
+.comment-body {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.5;
+  color: var(--ink-stone, #1F2421);
+  white-space: pre-wrap;
+}
+
+.comment-empty {
+  font-size: 0.9rem;
+  color: var(--ink-muted, #5A625E);
+  font-style: italic;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

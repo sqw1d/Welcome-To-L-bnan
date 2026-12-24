@@ -3,30 +3,290 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="navBar.css">
+    <title>Animation — L'bnan</title>
     <link rel="icon" type="image/x-icon" href="Image/Gelato_Page_Link-removebg-preview.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="navBar.css">
+    <link rel="stylesheet" href="culture-theme.css">
+    <link rel="stylesheet" href="animation.css">
 </head>
-<body>
-   <nav class="site-nav" aria-label="Main navigation">
-    <a href="home.html" class="nav-brand">
-        <img src="Image/Gelato_Page_Link-removebg-preview.png" alt="L'bnan logo" class="nav-logo">
-        <span>L'bnan</span>
-    </a>
+<body class="lbnan-culture animation-page">
+    <nav class="site-nav" aria-label="Main navigation">
+        <a href="home.html" class="nav-brand">
+            <img src="Image/Gelato_Page_Link-removebg-preview.png" alt="L'bnan logo" class="nav-logo">
+            <span>L'bnan</span>
+        </a>
 
-    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation">
-        &#9776;
-    </button>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation">
+            &#9776;
+        </button>
 
-    <ul class="nav-links" id="navMenu">
-        <li><a href="home.html">Home</a></li>
-        <li><a href="history.html">History</a></li>
-        <li><a href="places.html">Places</a></li>
-        <li><a href="animation.html"class="active">Animation</a></li>
-        <li><a href="aboutUs.html">About Us</a></li>
-        <li><a href="contactUs.html">Contact Us</a></li>
-    </ul>
-</nav>
-<script src="nav.js" defer></script>
+        <ul class="nav-links" id="navMenu">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="history.html">History</a></li>
+            <li><a href="places.html">Places</a></li>
+            <li><a href="animation.html" class="active">Animation</a></li>
+            <li><a href="aboutUs.html">About Us</a></li>
+            <li><a href="contactUs.html">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <header class="animation-header">
+        <h1>Lebanese Animation</h1>
+        <p class="arabic-subtitle">رسوم متحركة من لبنان</p>
+        <p class="animation-tagline">Stories, landscapes, and memory in motion</p>
+    </header>
+
+    <div class="tile-divider" role="separator" aria-hidden="true"></div>
+
+    <main class="animation-stage">
+        <div class="mashrabiya-frame">
+            <div class="video-shell">
+                <video id="lebanonVideo" controls preload="metadata" playsinline>
+                    <source src="Video/lebanon-animation.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+
+            <div class="volume-bar" aria-label="Volume controls">
+                <button type="button" id="muteToggleBtn" class="volume-btn" aria-pressed="false">
+                    Mute
+                </button>
+                <label for="volumeSlider" class="volume-label">Volume</label>
+                <input
+                    type="range"
+                    id="volumeSlider"
+                    class="volume-slider"
+                    min="0"
+                    max="100"
+                    value="75"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="75"
+                >
+                <span id="volumeReadout" class="volume-readout">75%</span>
+            </div>
+        </div>
+
+        <section class="animation-description" aria-label="About this animation">
+            <h2>About This Film</h2>
+            <p>
+                Watch an animated tribute to Lebanon—blending coastal light, mountain cedars,
+                everyday street life, and the warmth of Levantine hospitality. Use the slider above
+                to adjust the soundtrack and voiceover to your liking.
+            </p>
+        </section>
+        <section class="community-panel" aria-label="Reactions and comments">
+            <div class="like-row">
+                <button type="button" id="likeBtn" class="like-btn" aria-pressed="false">
+                    <span class="like-icon" aria-hidden="true">&#9829;</span>
+                    <span id="likeLabel">Like</span>
+                    <span id="likeCount" class="like-count">0</span>
+                </button>
+                <span id="likeStatus" class="like-status">Be the first to appreciate this film.</span>
+            </div>
+
+            <div class="comments-block">
+                <div class="comments-heading">
+                    <h3>Viewer Notes &amp; Comments</h3>
+                    <span id="commentCount" class="comment-count">0</span>
+                </div>
+
+                <form id="commentForm" class="comment-form">
+                    <div class="comment-fields">
+                        <label class="sr-only" for="commentName">Your name</label>
+                        <input
+                            type="text"
+                            id="commentName"
+                            class="comment-input"
+                            placeholder="Your name (optional)"
+                            maxlength="40"
+                        >
+                        <label class="sr-only" for="commentText">Your comment</label>
+                        <textarea
+                            id="commentText"
+                            class="comment-textarea"
+                            rows="3"
+                            placeholder="Share what this animation reminded you of..."
+                            maxlength="400"
+                            required
+                        ></textarea>
+                    </div>
+                    <button type="submit" class="comment-submit">Post Comment</button>
+                </form>
+
+                <ul id="commentsList" class="comments-list" aria-live="polite"></ul>
+            </div>
+        </section>
+    </main>
+
+    <script src="nav.js" defer></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const video = document.getElementById("lebanonVideo");
+            const slider = document.getElementById("volumeSlider");
+            const muteBtn = document.getElementById("muteToggleBtn");
+            const readout = document.getElementById("volumeReadout");
+
+            if (!video || !slider || !muteBtn || !readout) return;
+
+            let lastNonZeroVolume = 0.75;
+            video.volume = lastNonZeroVolume;
+
+            function syncUI() {
+                const effectiveVolume = video.muted ? 0 : video.volume;
+                const percent = Math.round(effectiveVolume * 100);
+                slider.value = String(percent);
+                slider.setAttribute("aria-valuenow", String(percent));
+                readout.textContent = `${percent}%`;
+                muteBtn.textContent = video.muted || percent === 0 ? "Unmute" : "Mute";
+                muteBtn.setAttribute("aria-pressed", String(video.muted || percent === 0));
+            }
+
+            slider.addEventListener("input", () => {
+                const nextVol = Number(slider.value) / 100;
+                video.volume = nextVol;
+                video.muted = nextVol === 0;
+                if (nextVol > 0) {
+                    lastNonZeroVolume = nextVol;
+                }
+                syncUI();
+            });
+
+            muteBtn.addEventListener("click", () => {
+                if (video.muted || video.volume === 0) {
+                    video.muted = false;
+                    video.volume = lastNonZeroVolume > 0 ? lastNonZeroVolume : 0.75;
+                } else {
+                    lastNonZeroVolume = video.volume;
+                    video.muted = true;
+                }
+                syncUI();
+            });
+
+            video.addEventListener("volumechange", syncUI);
+            syncUI();
+        });
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const LIKE_KEY = "lbnan_animation_liked_v1";
+            const LIKE_COUNT_KEY = "lbnan_animation_likes_v1";
+            const COMMENTS_KEY = "lbnan_animation_comments_v1";
+
+            const likeBtn = document.getElementById("likeBtn");
+            const likeLabel = document.getElementById("likeLabel");
+            const likeCountEl = document.getElementById("likeCount");
+            const likeStatus = document.getElementById("likeStatus");
+
+            const commentForm = document.getElementById("commentForm");
+            const commentName = document.getElementById("commentName");
+            const commentText = document.getElementById("commentText");
+            const commentsList = document.getElementById("commentsList");
+            const commentCountEl = document.getElementById("commentCount");
+
+            if (!likeBtn || !commentForm || !commentsList) return;
+
+            let isLiked = localStorage.getItem(LIKE_KEY) === "true";
+            let likeCount = Math.max(0, Number(localStorage.getItem(LIKE_COUNT_KEY) || "0") || 0);
+
+            function renderLikes() {
+                likeBtn.classList.toggle("is-liked", isLiked);
+                likeBtn.setAttribute("aria-pressed", String(isLiked));
+                likeLabel.textContent = isLiked ? "Liked" : "Like";
+                likeCountEl.textContent = String(likeCount);
+                likeStatus.textContent = isLiked
+                    ? "You liked this animation."
+                    : likeCount > 0
+                        ? `${likeCount} ${likeCount === 1 ? "person appreciates" : "people appreciate"} this film.`
+                        : "Be the first to appreciate this film.";
+            }
+
+            likeBtn.addEventListener("click", () => {
+                isLiked = !isLiked;
+                likeCount = isLiked ? likeCount + 1 : Math.max(0, likeCount - 1);
+                localStorage.setItem(LIKE_KEY, String(isLiked));
+                localStorage.setItem(LIKE_COUNT_KEY, String(likeCount));
+                renderLikes();
+            });
+
+            function loadComments() {
+                try {
+                    const parsed = JSON.parse(localStorage.getItem(COMMENTS_KEY) || "[]");
+                    return Array.isArray(parsed) ? parsed : [];
+                } catch {
+                    return [];
+                }
+            }
+
+            function saveComments(items) {
+                localStorage.setItem(COMMENTS_KEY, JSON.stringify(items));
+            }
+
+            function renderComments() {
+                const comments = loadComments();
+                commentCountEl.textContent = String(comments.length);
+                commentsList.innerHTML = "";
+
+                if (comments.length === 0) {
+                    const empty = document.createElement("li");
+                    empty.className = "comment-empty";
+                    empty.textContent = "No comments yet. Leave a note below.";
+                    commentsList.appendChild(empty);
+                    return;
+                }
+
+                comments.forEach((item) => {
+                    const li = document.createElement("li");
+                    li.className = "comment-item";
+
+                    const meta = document.createElement("div");
+                    meta.className = "comment-meta";
+
+                    const author = document.createElement("strong");
+                    author.className = "comment-author";
+                    author.textContent = item.author || "Guest";
+
+                    const time = document.createElement("span");
+                    time.className = "comment-time";
+                    time.textContent = item.date || "";
+
+                    meta.append(author, time);
+
+                    const body = document.createElement("p");
+                    body.className = "comment-body";
+                    body.textContent = item.text;
+
+                    li.append(meta, body);
+                    commentsList.appendChild(li);
+                });
+            }
+
+            commentForm.addEventListener("submit", (event) => {
+                event.preventDefault();
+                const text = commentText.value.trim();
+                if (!text) return;
+
+                const author = commentName.value.trim() || "Guest";
+                const now = new Date().toLocaleDateString(undefined, {
+                    month: "short",
+                    day: "numeric",
+                    year: "numeric"
+                });
+
+                const comments = loadComments();
+                comments.unshift({ author, text, date: now });
+                saveComments(comments);
+
+                commentText.value = "";
+                renderComments();
+            });
+
+            renderLikes();
+            renderComments();
+        });
+    </script>
 </body>
 </html>

@@ -200,3 +200,9 @@ body {
     height: 180px;
   }
 }
+.place-card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 140px 140px 12px 12px; /* Arch top, clean base */
+}
