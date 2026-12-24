@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Byblos Old Souk — L'bnan</title>
+    <link rel="icon" type="image/x-icon" href="../Image/Gelato_Page_Link-removebg-preview.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Playfair+Display:wght@600;700&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+    <link rel="stylesheet" href="../navBar.css">
+    <link rel="stylesheet" href="../culture-theme.css">
+    <link rel="stylesheet" href="../Places/place-detail.css">
+    <link rel="stylesheet" href="activity-detail.css">
+</head>
+<body
+    class="lbnan-culture activity-page"
+    data-activity-id="byblos-souk"
+    data-activity-title="Byblos Old Souk"
+    data-place-name="Byblos"
+    data-place-url="Places/place2.html"
+    data-lat="34.121647"
+    data-lng="35.646821"
+    data-zoom="16"
+    data-google-maps-url="https://www.google.com/maps/search/?api=1&amp;query=34.121647,35.646821"
+    data-google-reviews-url="https://www.google.com/maps/search/?api=1&amp;query=Byblos+Old+Souk+Jbeil+reviews+Lebanon"
+    data-photos='[
+        {"src":"https://commons.wikimedia.org/wiki/Special:FilePath/ByblosOldSouk.jpg","caption":"Pebble-paved lanes & stone storefronts in Byblos Old Souk","source":"Wikimedia Commons · ByblosOldSouk"},
+        {"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Souk%20de%20Byblos.JPG","caption":"Shaded market alleys & heritage stonework","source":"Wikimedia Commons · Souk de Byblos"},
+        {"src":"https://commons.wikimedia.org/wiki/Special:FilePath/ByblosSouk.jpg","caption":"Traditional shops & local crafts in Jbeil","source":"Wikimedia Commons · ByblosSouk"}
+    ]'
+    data-google-reviews='[
+        {"author":"Nadia F.","rating":"★★★★★","date":"2 months ago","text":"Charming stone alleys with craft shops, spices, and cozy cafes right next to the castle."},
+        {"author":"Omar H.","rating":"★★★★☆","date":"4 months ago","text":"Easy to wander at sunset; the sea-pebble paths feel very different from modern malls."},
+        {"author":"Lara B.","rating":"★★★★★","date":"6 months ago","text":"Great place to pick up olive oil soap, ceramics, and gifts before heading down to the harbor."}
+    ]'
+>
+    <nav class="site-nav" aria-label="Main navigation">
+        <a href="../home.html" class="nav-brand">
+            <img src="../Image/Gelato_Page_Link-removebg-preview.png" alt="L'bnan logo" class="nav-logo">
+            <span>L'bnan</span>
+        </a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation">&#9776;</button>
+        <ul class="nav-links" id="navMenu">
+            <li><a href="../home.html">Home</a></li>
+            <li><a href="../history.html">History</a></li>
+            <li><a href="../places.html" class="active">Places</a></li>
+            <li><a href="../animation.html">Animation</a></li>
+            <li><a href="../aboutUs.html">About Us</a></li>
+            <li><a href="../contactUs.html">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <main class="activity-shell">
+        <div class="activity-breadcrumb">
+            <a href="../places.html">Places</a>
+            <span>/</span>
+            <a href="../Places/place2.html">Byblos</a>
+            <span>/</span>
+            <span>Byblos Old Souk</span>
+        </div>
+
+        <section class="activity-hero-frame lbnan-tile-band" aria-label="Activity overview and photo gallery">
+            <div class="activity-hero-info">
+                <p class="activity-arabic">سوق جبيل القديم · حِرف ومقاهي</p>
+                <h1>Byblos Old Souk</h1>
+                <p class="activity-place-tag">Byblos (Jbeil) · Historic Market Quarter</p>
+                <p class="activity-lead">
+                    A compact maze of vaulted stone passageways and sea-pebble lanes connecting the Crusader citadel to the old harbor, lined with artisans, boutiques, and cafes.
+                </p>
+
+                <div class="activity-meta-row">
+                    <div class="activity-badge-rating">
+                        <span class="stars">★★★★☆</span>
+                        <strong>4.7</strong>
+                        <span>(Google &amp; Local)</span>
+                    </div>
+                    <button
+                        type="button"
+                        class="bookmark-btn"
+                        data-activity-id="byblos-souk"
+                        data-activity-title="Byblos Old Souk"
+                        data-place-name="Byblos"
+                        data-place-url="Activities/byblos2.html"
+                    >
+                        Bookmark
+                    </button>
+                    <a
+                        id="heroGoogleMapsLink"
+                        class="gmaps-pill-link"
+                        href="https://www.google.com/maps/search/?api=1&amp;query=34.121647,35.646821"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Open in Google Maps ↗
+                    </a>
+                </div>
+            </div>
+
+            <aside class="vertical-gallery" aria-label="Byblos Old Souk gallery">
+                <div class="gallery-header">
+                    <span>Review Gallery</span>
+                    <span id="galleryCounter">1 / 3</span>
+                </div>
+                <button type="button" id="galleryStageBtn" class="gallery-stage" title="Click for next photo">
+                    <img id="galleryActiveImg" src="https://commons.wikimedia.org/wiki/Special:FilePath/ByblosOldSouk.jpg" alt="Pebble-paved lanes and stone storefronts in Byblos Old Souk">
+                </button>
+                <div class="gallery-caption-box">
+                    <p id="galleryCaption">Pebble-paved lanes &amp; stone storefronts in Byblos Old Souk</p>
+                    <small id="gallerySource">Wikimedia Commons · ByblosOldSouk</small>
+                </div>
+                <div id="galleryThumbs" class="gallery-thumbs" role="tablist" aria-label="Select photo"></div>
+            </aside>
+        </section>
+
+        <section class="activity-card-section lbnan-tile-band">
+            <div class="section-heading-row">
+                <h2>Things to Do in Byblos Old Souk</h2>
+                <span class="section-arabic-tag">أبرز الأنشطة</span>
+            </div>
+            <ul class="things-to-do-list">
+                <li><strong>Craft &amp; Souvenir Stroll:</strong> Browse handmade jewelry, brassware, textiles, and Phoenician-inspired keepsakes.</li>
+                <li><strong>Courtyard Coffee Break:</strong> Duck into a shaded side lane for Arabic coffee, lemonade, or manakish.</li>
+                <li><strong>Castle-to-Port Walk:</strong> Use the souk as a scenic bridge between the archaeological park and the fishing harbor.</li>
+                <li><strong>Evening Lantern Walk:</strong> Visit around dusk when warm shop lights reflect off the stone arches.</li>
+            </ul>
+        </section>
+
+        <section class="map-section">
+            <div class="section-heading-row">
+                <h2>Exact Pin Location</h2>
+                <a
+                    id="mapGoogleMapsLink"
+                    class="gmaps-inline-link"
+                    href="https://www.google.com/maps/search/?api=1&amp;query=34.121647,35.646821"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Directions on Google Maps ↗
+                </a>
+            </div>
+            <div class="map-frame">
+                <div class="map-compass" aria-hidden="true">
+                    <svg viewBox="0 0 64 64">
+                        <circle cx="32" cy="32" r="28" fill="none" stroke="#1B4D3E" stroke-width="1.5"/>
+                        <polygon points="32,6 37,32 32,27 27,32" fill="#B84A39"/>
+                        <polygon points="32,58 37,32 32,37 27,32" fill="#1B4D3E"/>
+                        <text x="32" y="15" text-anchor="middle" font-size="8" font-weight="700" fill="#1B4D3E">N</text>
+                    </svg>
+                </div>
+                <div class="map-container">
+                    <div id="activityMap" class="leaflet-map"></div>
+                </div>
+                <div class="map-border-legend">
+                    <span class="legend-item"><span class="legend-swatch legend-swatch--pin"></span>Byblos Old Souk Pin</span>
+                    <span class="legend-item"><span class="legend-swatch legend-swatch--coast"></span>34.1216° N, 35.6468° E</span>
+                    <span class="legend-note">سوق جبيل القديم</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="activity-card-section reviews-section lbnan-tile-band">
+            <div class="reviews-tabs-bar" role="tablist" aria-label="Reviews source">
+                <button type="button" id="tabGoogleReviews" class="review-tab-btn is-active" role="tab" aria-selected="true">
+                    Google Reviews <span id="googleCountBadge">3</span>
+                </button>
+                <button type="button" id="tabUserReviews" class="review-tab-btn" role="tab" aria-selected="false">
+                    Website User Reviews <span id="userCountBadge">0</span>
+                </button>
+            </div>
+
+            <div id="panelGoogleReviews" class="review-panel" role="tabpanel">
+                <div class="reviews-external-bar">
+                    <span>Showing curated highlights. Open Google Maps for live review photos.</span>
+                    <a
+                        id="googleReviewsExternalLink"
+                        class="gmaps-inline-link"
+                        href="https://www.google.com/maps/search/?api=1&amp;query=Byblos+Old+Souk+Jbeil+reviews+Lebanon"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Read All Google Maps Reviews ↗
+                    </a>
+                </div>
+                <div id="googleReviewsList" class="reviews-stack"></div>
+            </div>
+
+            <div id="panelUserReviews" class="review-panel" role="tabpanel" hidden>
+                <div id="userReviewsList" class="reviews-stack"></div>
+
+                <form id="addUserReviewForm" class="add-review-form">
+                    <h3>Add Your Website Review</h3>
+                    <div class="form-grid">
+                        <label>
+                            Your Name
+                            <input type="text" id="reviewerName" required maxlength="60" placeholder="e.g. Maya K.">
+                        </label>
+                        <label>
+                            Rating
+                            <select id="reviewerRating">
+                                <option value="5">★★★★★ (5/5)</option>
+                                <option value="4">★★★★☆ (4/5)</option>
+                                <option value="3">★★★☆☆ (3/5)</option>
+                                <option value="2">★★☆☆☆ (2/5)</option>
+                                <option value="1">★☆☆☆☆ (1/5)</option>
+                            </select>
+                        </label>
+                    </div>
+                    <label>
+                        Your Review
+                        <textarea id="reviewerText" rows="3" required maxlength="500" placeholder="Share your experience in Byblos Old Souk..."></textarea>
+                    </label>
+                    <button type="submit" class="submit-review-btn">Post Website Review</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="../nav.js" defer></script>
+    <script src="../place-bookmarks.js" defer></script>
+    <script src="activity-detail.js"></script>
+</body>
+</html>

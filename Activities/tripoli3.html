@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Mina Corniche &amp; Island Boat Ride — L'bnan</title>
+    <link rel="icon" type="image/x-icon" href="../Image/Gelato_Page_Link-removebg-preview.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Playfair+Display:wght@600;700&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+    <link rel="stylesheet" href="../navBar.css">
+    <link rel="stylesheet" href="../culture-theme.css">
+    <link rel="stylesheet" href="../Places/place-detail.css">
+    <link rel="stylesheet" href="activity-detail.css">
+</head>
+<body
+    class="lbnan-culture activity-page"
+    data-activity-id="tripoli-el-mina-corniche"
+    data-activity-title="El Mina Corniche & Island Boat Ride"
+    data-place-name="Tripoli"
+    data-place-url="Places/place4.html"
+    data-lat="34.4470"
+    data-lng="35.8178"
+    data-zoom="15"
+    data-google-maps-url="https://www.google.com/maps/search/?api=1&amp;query=34.4470,35.8178"
+    data-google-reviews-url="https://www.google.com/maps/search/?api=1&amp;query=El+Mina+Corniche+Tripoli+Lebanon+reviews"
+    data-photos='[
+        {"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Corniche%20El%20Mina.jpg?width=900","caption":"Seafront promenade along El Mina Corniche in Tripoli","source":"Wikimedia Commons · Corniche El Mina"},
+        {"src":"https://commons.wikimedia.org/wiki/Special:FilePath/AlMinaIsland1.jpg?width=900","caption":"Offshore island view from El Mina harbor","source":"Wikimedia Commons · AlMinaIsland1"},
+        {"src":"https://commons.wikimedia.org/wiki/Special:FilePath/General%20view%20from%20the%20Corniche%2C%20El%20Mina%2C%20Lebanon.jpg?width=900","caption":"Mediterranean horizon &amp; coastline of El Mina","source":"Wikimedia Commons · El Mina Corniche"}
+    ]'
+    data-google-reviews='[
+        {"author":"Jad M.","rating":"★★★★★","date":"2 months ago","text":"Best sea breeze in North Lebanon—great for an evening walk along the promenade and fresh harbor seafood."},
+        {"author":"Layla H.","rating":"★★★★★","date":"4 months ago","text":"Summer boat crossings toward the Palm Islands Nature Reserve are unforgettable; confirm sea conditions beforehand."},
+        {"author":"Firas K.","rating":"★★★★☆","date":"6 months ago","text":"Easy contrast after the Mamluk souks and sweets in old Tripoli."}
+    ]'
+>
+    <nav class="site-nav" aria-label="Main navigation">
+        <a href="../home.html" class="nav-brand">
+            <img src="../Image/Gelato_Page_Link-removebg-preview.png" alt="L'bnan logo" class="nav-logo">
+            <span>L'bnan</span>
+        </a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation">&#9776;</button>
+        <ul class="nav-links" id="navMenu">
+            <li><a href="../home.html">Home</a></li>
+            <li><a href="../history.html">History</a></li>
+            <li><a href="../places.html" class="active">Places</a></li>
+            <li><a href="../animation.html">Animation</a></li>
+            <li><a href="../aboutUs.html">About Us</a></li>
+            <li><a href="../contactUs.html">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <main class="activity-shell">
+        <div class="activity-breadcrumb">
+            <a href="../places.html">Places</a>
+            <span>/</span>
+            <a href="../Places/place4.html">Tripoli</a>
+            <span>/</span>
+            <span>El Mina Corniche &amp; Island Boat Ride</span>
+        </div>
+
+        <section class="activity-hero-frame lbnan-tile-band" aria-label="Activity overview and photo gallery">
+            <div class="activity-hero-info">
+                <p class="activity-arabic">كورنيش الميناء ورحلة الجزر · طرابلس</p>
+                <h1>El Mina Corniche &amp; Island Boat Ride</h1>
+                <p class="activity-place-tag">Tripoli · El Mina Harbor &amp; Offshore Islands</p>
+                <p class="activity-lead">
+                    Tripoli's lively maritime waterfront, pairing a breezy seafront corniche with fisherman-operated boats heading out toward the offshore islands and Palm Islands Nature Reserve.
+                </p>
+
+                <div class="activity-meta-row">
+                    <div class="activity-badge-rating">
+                        <span class="stars">★★★★★</span>
+                        <strong>4.8</strong>
+                        <span>(Google &amp; Local)</span>
+                    </div>
+                    <button
+                        type="button"
+                        class="bookmark-btn"
+                        data-activity-id="tripoli-el-mina-corniche"
+                        data-activity-title="El Mina Corniche & Island Boat Ride"
+                        data-place-name="Tripoli"
+                        data-place-url="Activities/tripoli3.html"
+                    >
+                        Bookmark
+                    </button>
+                    <a
+                        id="heroGoogleMapsLink"
+                        class="gmaps-pill-link"
+                        href="https://www.google.com/maps/search/?api=1&amp;query=34.4470,35.8178"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Open in Google Maps ↗
+                    </a>
+                </div>
+            </div>
+
+            <aside class="vertical-gallery" aria-label="El Mina Corniche gallery">
+                <div class="gallery-header">
+                    <span>Review Gallery</span>
+                    <span id="galleryCounter">1 / 3</span>
+                </div>
+                <button type="button" id="galleryStageBtn" class="gallery-stage" title="Click for next photo">
+                    <img id="galleryActiveImg" src="https://commons.wikimedia.org/wiki/Special:FilePath/Corniche%20El%20Mina.jpg?width=900" alt="Seafront promenade along El Mina Corniche in Tripoli">
+                </button>
+                <div class="gallery-caption-box">
+                    <p id="galleryCaption">Seafront promenade along El Mina Corniche in Tripoli</p>
+                    <small id="gallerySource">Wikimedia Commons · Corniche El Mina</small>
+                </div>
+                <div id="galleryThumbs" class="gallery-thumbs" role="tablist" aria-label="Select photo"></div>
+            </aside>
+        </section>
+
+        <section class="activity-card-section lbnan-tile-band">
+            <div class="section-heading-row">
+                <h2>Things to Do at El Mina Corniche</h2>
+                <span class="section-arabic-tag">أبرز الأنشطة</span>
+            </div>
+            <ul class="things-to-do-list">
+                <li><strong>Sunset Corniche Walk:</strong> Stroll the coastal promenade as fishing boats return and cafes fill up.</li>
+                <li><strong>Island Boat Crossings:</strong> Check seasonal schedules (typically summer months) and sea conditions for trips toward the Palm Islands Nature Reserve.</li>
+                <li><strong>Harbor Seafood Lunch:</strong> Stop along the marina edge for grilled fish, mezze, and lemon-mint drinks.</li>
+                <li><strong>Old-Town Pairing:</strong> Combine the coast with the Mamluk souks and sweets stops inland.</li>
+            </ul>
+        </section>
+
+        <section class="map-section">
+            <div class="section-heading-row">
+                <h2>Exact Pin Location</h2>
+                <a
+                    id="mapGoogleMapsLink"
+                    class="gmaps-inline-link"
+                    href="https://www.google.com/maps/search/?api=1&amp;query=34.4470,35.8178"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Directions on Google Maps ↗
+                </a>
+            </div>
+            <div class="map-frame">
+                <div class="map-compass" aria-hidden="true">
+                    <svg viewBox="0 0 64 64">
+                        <circle cx="32" cy="32" r="28" fill="none" stroke="#1B4D3E" stroke-width="1.5"/>
+                        <polygon points="32,6 37,32 32,27 27,32" fill="#B84A39"/>
+                        <polygon points="32,58 37,32 32,37 27,32" fill="#1B4D3E"/>
+                        <text x="32" y="15" text-anchor="middle" font-size="8" font-weight="700" fill="#1B4D3E">N</text>
+                    </svg>
+                </div>
+                <div class="map-container">
+                    <div id="activityMap" class="leaflet-map"></div>
+                </div>
+                <div class="map-border-legend">
+                    <span class="legend-item"><span class="legend-swatch legend-swatch--pin"></span>El Mina Corniche Pin</span>
+                    <span class="legend-item"><span class="legend-swatch legend-swatch--coast"></span>34.4470° N, 35.8178° E</span>
+                    <span class="legend-note">كورنيش الميناء</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="activity-card-section reviews-section lbnan-tile-band">
+            <div class="reviews-tabs-bar" role="tablist" aria-label="Reviews source">
+                <button type="button" id="tabGoogleReviews" class="review-tab-btn is-active" role="tab" aria-selected="true">
+                    Google Reviews <span id="googleCountBadge">3</span>
+                </button>
+                <button type="button" id="tabUserReviews" class="review-tab-btn" role="tab" aria-selected="false">
+                    Website User Reviews <span id="userCountBadge">0</span>
+                </button>
+            </div>
+
+            <div id="panelGoogleReviews" class="review-panel" role="tabpanel">
+                <div class="reviews-external-bar">
+                    <span>Showing curated highlights. Open Google Maps for live review photos.</span>
+                    <a
+                        id="googleReviewsExternalLink"
+                        class="gmaps-inline-link"
+                        href="https://www.google.com/maps/search/?api=1&amp;query=El+Mina+Corniche+Tripoli+Lebanon+reviews"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Read All Google Maps Reviews ↗
+                    </a>
+                </div>
+                <div id="googleReviewsList" class="reviews-stack"></div>
+            </div>
+
+            <div id="panelUserReviews" class="review-panel" role="tabpanel" hidden>
+                <div id="userReviewsList" class="reviews-stack"></div>
+
+                <form id="addUserReviewForm" class="add-review-form">
+                    <h3>Add Your Website Review</h3>
+                    <div class="form-grid">
+                        <label>
+                            Your Name
+                            <input type="text" id="reviewerName" required maxlength="60" placeholder="e.g. Maya K.">
+                        </label>
+                        <label>
+                            Rating
+                            <select id="reviewerRating">
+                                <option value="5">★★★★★ (5/5)</option>
+                                <option value="4">★★★★☆ (4/5)</option>
+                                <option value="3">★★★☆☆ (3/5)</option>
+                                <option value="2">★★☆☆☆ (2/5)</option>
+                                <option value="1">★☆☆☆☆ (1/5)</option>
+                            </select>
+                        </label>
+                    </div>
+                    <label>
+                        Your Review
+                        <textarea id="reviewerText" rows="3" required maxlength="500" placeholder="Share your experience at El Mina Corniche & Island Boat Ride..."></textarea>
+                    </label>
+                    <button type="submit" class="submit-review-btn">Post Website Review</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="../nav.js" defer></script>
+    <script src="../place-bookmarks.js" defer></script>
+    <script src="activity-detail.js"></script>
+</body>
+</html>

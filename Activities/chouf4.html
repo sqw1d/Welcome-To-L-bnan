@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moussa Castle — L'bnan</title>
+    <link rel="icon" type="image/x-icon" href="../Image/Gelato_Page_Link-removebg-preview.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Playfair+Display:wght@600;700&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+    <link rel="stylesheet" href="../navBar.css">
+    <link rel="stylesheet" href="../culture-theme.css">
+    <link rel="stylesheet" href="../Places/place-detail.css">
+    <link rel="stylesheet" href="activity-detail.css">
+</head>
+<body
+    class="lbnan-culture activity-page"
+    data-activity-id="chouf-moussa-castle"
+    data-activity-title="Moussa Castle"
+    data-place-name="Chouf"
+    data-place-url="Places/place6.html"
+    data-lat="33.6947"
+    data-lng="35.5681"
+    data-zoom="16"
+    data-google-maps-url="https://www.google.com/maps/search/?api=1&amp;query=33.6947,35.5681"
+    data-google-reviews-url="https://www.google.com/maps/search/?api=1&amp;query=Moussa+Castle+Deir+el+Qamar+Lebanon+reviews"
+    data-photos='[
+        {"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Moussa%20castle%20from%20across%20the%20valley.jpg?width=900","caption":"Moussa Castle viewed from across the Chouf valley","source":"Wikimedia Commons · Peripitus"},
+        {"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Moussa%27s%20Castle%20-%202009.jpg?width=900","caption":"Stone towers &amp; facade along the Deir al-Qamar road","source":"Wikimedia Commons · Peripitus"},
+        {"src":"https://commons.wikimedia.org/wiki/Special:FilePath/MoussaCastle1.jpg?width=900","caption":"Fortress approach near Beiteddine &amp; Deir al-Qamar","source":"Wikimedia Commons · Heretiq"}
+    ]'
+    data-google-reviews='[
+        {"author":"Elie M.","rating":"★★★★★","date":"2 months ago","text":"An inspiring one-man labor of love—the carved stone rooms and wax scenes of Lebanese village life are unforgettable."},
+        {"author":"Rima S.","rating":"★★★★☆","date":"4 months ago","text":"Right between Deir el-Qamar and Beiteddine Palace, making it an easy stop on any Chouf heritage route."},
+        {"author":"Tony H.","rating":"★★★★★","date":"6 months ago","text":"The weapon collection hall and hilltop views over the valley make it well worth taking your time inside."}
+    ]'
+>
+    <nav class="site-nav" aria-label="Main navigation">
+        <a href="../home.html" class="nav-brand">
+            <img src="../Image/Gelato_Page_Link-removebg-preview.png" alt="L'bnan logo" class="nav-logo">
+            <span>L'bnan</span>
+        </a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation">&#9776;</button>
+        <ul class="nav-links" id="navMenu">
+            <li><a href="../home.html">Home</a></li>
+            <li><a href="../history.html">History</a></li>
+            <li><a href="../places.html" class="active">Places</a></li>
+            <li><a href="../animation.html">Animation</a></li>
+            <li><a href="../aboutUs.html">About Us</a></li>
+            <li><a href="../contactUs.html">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <main class="activity-shell">
+        <div class="activity-breadcrumb">
+            <a href="../places.html">Places</a>
+            <span>/</span>
+            <a href="../Places/place6.html">Chouf</a>
+            <span>/</span>
+            <span>Moussa Castle</span>
+        </div>
+
+        <section class="activity-hero-frame lbnan-tile-band" aria-label="Activity overview and photo gallery">
+            <div class="activity-hero-info">
+                <p class="activity-arabic">قلعة موسى · الشوف</p>
+                <h1>Moussa Castle</h1>
+                <p class="activity-place-tag">Chouf · Between Deir el-Qamar &amp; Beiteddine</p>
+                <p class="activity-lead">
+                    A stone fortress built over decades by Moussa Abdel Karim Al Maamari from his childhood dream, filled with hand-carved arches, traditional Lebanese village dioramas, and historic weapons collections.
+                </p>
+
+                <div class="activity-meta-row">
+                    <div class="activity-badge-rating">
+                        <span class="stars">★★★★★</span>
+                        <strong>4.7</strong>
+                        <span>(Google &amp; Local)</span>
+                    </div>
+                    <button
+                        type="button"
+                        class="bookmark-btn"
+                        data-activity-id="chouf-moussa-castle"
+                        data-activity-title="Moussa Castle"
+                        data-place-name="Chouf"
+                        data-place-url="Activities/chouf4.html"
+                    >
+                        Bookmark
+                    </button>
+                    <a
+                        id="heroGoogleMapsLink"
+                        class="gmaps-pill-link"
+                        href="https://www.google.com/maps/search/?api=1&amp;query=33.6947,35.5681"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Open in Google Maps ↗
+                    </a>
+                </div>
+            </div>
+
+            <aside class="vertical-gallery" aria-label="Moussa Castle gallery">
+                <div class="gallery-header">
+                    <span>Review Gallery</span>
+                    <span id="galleryCounter">1 / 3</span>
+                </div>
+                <button type="button" id="galleryStageBtn" class="gallery-stage" title="Click for next photo">
+                    <img
+                        id="galleryActiveImg"
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/Moussa%20castle%20from%20across%20the%20valley.jpg?width=900"
+                        alt="Moussa Castle viewed from across the Chouf valley"
+                        onerror="this.onerror=null;this.src='../Image/Gelato_Page_Link-removebg-preview.png';"
+                    >
+                </button>
+                <div class="gallery-caption-box">
+                    <p id="galleryCaption">Moussa Castle viewed from across the Chouf valley</p>
+                    <small id="gallerySource">Wikimedia Commons · Peripitus</small>
+                </div>
+                <div id="galleryThumbs" class="gallery-thumbs" role="tablist" aria-label="Select photo"></div>
+            </aside>
+        </section>
+
+        <section class="activity-card-section lbnan-tile-band">
+            <div class="section-heading-row">
+                <h2>Things to Do at Moussa Castle</h2>
+                <span class="section-arabic-tag">أبرز الأنشطة</span>
+            </div>
+            <ul class="things-to-do-list">
+                <li><strong>Village Life Dioramas:</strong> Walk through rooms featuring animated wax figures depicting traditional Lebanese crafts, farming, and daily mountain life.</li>
+                <li><strong>The Weapons Hall:</strong> Browse the extensive collection of antique blades, flintlocks, and historic firearms spanning several centuries.</li>
+                <li><strong>Stone Towers &amp; Arches:</strong> Explore the hand-carved masonry, inscriptions, and courtyard stairways built stone by stone.</li>
+                <li><strong>Chouf Triangle Stop:</strong> Visit directly between Deir el-Qamar and Beiteddine Palace to link all three Chouf heritage landmarks in one loop.</li>
+            </ul>
+        </section>
+
+        <section class="map-section">
+            <div class="section-heading-row">
+                <h2>Exact Pin Location</h2>
+                <a
+                    id="mapGoogleMapsLink"
+                    class="gmaps-inline-link"
+                    href="https://www.google.com/maps/search/?api=1&amp;query=33.6947,35.5681"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Directions on Google Maps ↗
+                </a>
+            </div>
+            <div class="map-frame">
+                <div class="map-compass" aria-hidden="true">
+                    <svg viewBox="0 0 64 64">
+                        <circle cx="32" cy="32" r="28" fill="none" stroke="#1B4D3E" stroke-width="1.5"/>
+                        <polygon points="32,6 37,32 32,27 27,32" fill="#B84A39"/>
+                        <polygon points="32,58 37,32 32,37 27,32" fill="#1B4D3E"/>
+                        <text x="32" y="15" text-anchor="middle" font-size="8" font-weight="700" fill="#1B4D3E">N</text>
+                    </svg>
+                </div>
+                <div class="map-container">
+                    <div id="activityMap" class="leaflet-map"></div>
+                </div>
+                <div class="map-border-legend">
+                    <span class="legend-item"><span class="legend-swatch legend-swatch--pin"></span>Moussa Castle Pin</span>
+                    <span class="legend-item"><span class="legend-swatch legend-swatch--coast"></span>33.6947° N, 35.5681° E</span>
+                    <span class="legend-note">قلعة موسى</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="activity-card-section reviews-section lbnan-tile-band">
+            <div class="reviews-tabs-bar" role="tablist" aria-label="Reviews source">
+                <button type="button" id="tabGoogleReviews" class="review-tab-btn is-active" role="tab" aria-selected="true">
+                    Google Reviews <span id="googleCountBadge">3</span>
+                </button>
+                <button type="button" id="tabUserReviews" class="review-tab-btn" role="tab" aria-selected="false">
+                    Website User Reviews <span id="userCountBadge">0</span>
+                </button>
+            </div>
+
+            <div id="panelGoogleReviews" class="review-panel" role="tabpanel">
+                <div class="reviews-external-bar">
+                    <span>Showing curated highlights. Open Google Maps for live review photos.</span>
+                    <a
+                        id="googleReviewsExternalLink"
+                        class="gmaps-inline-link"
+                        href="https://www.google.com/maps/search/?api=1&amp;query=Moussa+Castle+Deir+el+Qamar+Lebanon+reviews"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Read All Google Maps Reviews ↗
+                    </a>
+                </div>
+                <div id="googleReviewsList" class="reviews-stack"></div>
+            </div>
+
+            <div id="panelUserReviews" class="review-panel" role="tabpanel" hidden>
+                <div id="userReviewsList" class="reviews-stack"></div>
+
+                <form id="addUserReviewForm" class="add-review-form">
+                    <h3>Add Your Website Review</h3>
+                    <div class="form-grid">
+                        <label>
+                            Your Name
+                            <input type="text" id="reviewerName" required maxlength="60" placeholder="e.g. Maya K.">
+                        </label>
+                        <label>
+                            Rating
+                            <select id="reviewerRating">
+                                <option value="5">★★★★★ (5/5)</option>
+                                <option value="4">★★★★☆ (4/5)</option>
+                                <option value="3">★★★☆☆ (3/5)</option>
+                                <option value="2">★★☆☆☆ (2/5)</option>
+                                <option value="1">★☆☆☆☆ (1/5)</option>
+                            </select>
+                        </label>
+                    </div>
+                    <label>
+                        Your Review
+                        <textarea id="reviewerText" rows="3" required maxlength="500" placeholder="Share your experience visiting Moussa Castle..."></textarea>
+                    </label>
+                    <button type="submit" class="submit-review-btn">Post Website Review</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="../nav.js" defer></script>
+    <script src="../place-bookmarks.js" defer></script>
+    <script src="activity-detail.js"></script>
+</body>
+</html>

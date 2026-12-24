@@ -3,28 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Food History of Lebanon — L'bnan</title>
+    <link rel="icon" type="image/x-icon" href="../Image/Gelato_Page_Link-removebg-preview.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Playfair+Display:wght@600;700&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../navBar.css">
+    <link rel="stylesheet" href="../culture-theme.css">
+    <link rel="stylesheet" href="histories.css">
 </head>
-<body>
+<body class="lbnan-culture history-detail-page">
     <nav class="site-nav" aria-label="Main navigation">
-    <a href="home.html" class="nav-brand">
-        <img src="Image/Gelato_Page_Link-removebg-preview.png" alt="L'bnan logo" class="nav-logo">
-        <span>L'bnan</span>
-    </a>
+        <a href="../home.html" class="nav-brand">
+            <img src="../Image/Gelato_Page_Link-removebg-preview.png" alt="L'bnan logo" class="nav-logo">
+            <span>L'bnan</span>
+        </a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation">&#9776;</button>
+        <ul class="nav-links" id="navMenu">
+            <li><a href="../home.html">Home</a></li>
+            <li><a href="../history.html" class="active">History</a></li>
+            <li><a href="../places.html">Places</a></li>
+            <li><a href="../animation.html">Animation</a></li>
+            <li><a href="../aboutUs.html">About Us</a></li>
+            <li><a href="../contactUs.html">Contact Us</a></li>
+        </ul>
+    </nav>
 
-    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation">
-        &#9776;
-    </button>
+    <main class="history-shell">
+        <div class="history-breadcrumb">
+            <a href="../history.html">History</a>
+            <span>/</span>
+            <span>Food History of Lebanon</span>
+        </div>
 
-   <ul class="nav-links" id="navMenu">
-        <li><a href="home.html">Home</a></li>
-        <li><a href="history.html" class="active">History</a></li>
-        <li><a href="places.html">Places</a></li>
-        <li><a href="animation.html">Animation</a></li>
-        <li><a href="aboutUs.html">About Us</a></li>
-        <li><a href="contactUs.html">Contact Us</a></li>
-    </ul>
-</nav>
-<script src="nav.js" defer></script>
+        <header class="history-hero">
+            <p class="history-arabic">تاريخ المطبخ اللبناني</p>
+            <h1>Food History of Lebanon</h1>
+            <p class="history-lead">Seasonal mountain preservation (*mouneh*), olive groves, grains, herbs, and shared mezze shaped by Levantine and Mediterranean routes.</p>
+        </header>
+
+        <section class="history-content">
+            <article class="history-block">
+                <h2>Ingredients &amp; Traditions</h2>
+                <p>Village pantries evolved around drying wild thyme, pressing olive oil, fermenting dairy, and turning fruit harvests into jams and syrups—creating a table built on hospitality, contrast, and regional microclimates.</p>
+            </article>
+        </section>
+    </main>
+
+    <script src="../nav.js" defer></script>
 </body>
 </html>

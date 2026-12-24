@@ -3,28 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Music History of Lebanon — L'bnan</title>
+    <link rel="icon" type="image/x-icon" href="../Image/Gelato_Page_Link-removebg-preview.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Playfair+Display:wght@600;700&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../navBar.css">
+    <link rel="stylesheet" href="../culture-theme.css">
+    <link rel="stylesheet" href="histories.css">
 </head>
-<body>
+<body class="lbnan-culture history-detail-page">
     <nav class="site-nav" aria-label="Main navigation">
-    <a href="home.html" class="nav-brand">
-        <img src="Image/Gelato_Page_Link-removebg-preview.png" alt="L'bnan logo" class="nav-logo">
-        <span>L'bnan</span>
-    </a>
+        <a href="../home.html" class="nav-brand">
+            <img src="../Image/Gelato_Page_Link-removebg-preview.png" alt="L'bnan logo" class="nav-logo">
+            <span>L'bnan</span>
+        </a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation">&#9776;</button>
+        <ul class="nav-links" id="navMenu">
+            <li><a href="../home.html">Home</a></li>
+            <li><a href="../history.html" class="active">History</a></li>
+            <li><a href="../places.html">Places</a></li>
+            <li><a href="../animation.html">Animation</a></li>
+            <li><a href="../aboutUs.html">About Us</a></li>
+            <li><a href="../contactUs.html">Contact Us</a></li>
+        </ul>
+    </nav>
 
-    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation">
-        &#9776;
-    </button>
+    <main class="history-shell">
+        <div class="history-breadcrumb">
+            <a href="../history.html">History</a>
+            <span>/</span>
+            <span>Music History of Lebanon</span>
+        </div>
 
-   <ul class="nav-links" id="navMenu">
-        <li><a href="home.html">Home</a></li>
-        <li><a href="history.html" class="active">History</a></li>
-        <li><a href="places.html">Places</a></li>
-        <li><a href="animation.html">Animation</a></li>
-        <li><a href="aboutUs.html">About Us</a></li>
-        <li><a href="contactUs.html">Contact Us</a></li>
-    </ul>
-</nav>
-<script src="nav.js" defer></script>
+        <header class="history-hero">
+            <p class="history-arabic">تاريخ الموسيقى في لبنان</p>
+            <h1>Music History of Lebanon</h1>
+            <p class="history-lead">From poetic *zajal* and liturgical chants to *tarab*, Rahbani theater, and contemporary Beirut scenes.</p>
+        </header>
+
+        <section class="history-content">
+            <article class="history-block">
+                <h2>Soundscapes &amp; Milestones</h2>
+                <p>Lebanese music bridges classical Arabic *maqam* traditions, folk storytelling, conservatory training, and mid-century radio/stage golden eras—later expanding into jazz, indie, and electronic experimentation.</p>
+            </article>
+        </section>
+    </main>
+
+    <script src="../nav.js" defer></script>
 </body>
 </html>

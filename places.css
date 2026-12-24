@@ -1,63 +1,38 @@
+.places-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 40px auto 10px;
+  padding: 0 20px;
+}
+
+.places-header h1 {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 2.5rem;
+  color: var(--cedar-green, #1B4D3E);
+  letter-spacing: 0.02em;
+}
+
+.places-header .arabic-subtitle {
+  margin: 0.35rem 0 0;
+  font-family: "Amiri", serif;
+  font-size: 1.75rem;
+  color: var(--terracotta, #B84A39);
+  direction: rtl;
+}
+
 .places-grid {
   display: grid;
-  /* Exactly 3 equal columns across the screen */
-  grid-template-columns: repeat(3, 1fr); 
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 30px;
   max-width: 1100px;
   margin: 40px auto;
   padding: 0 20px;
 }
 
-/* Individual Card Box */
-.place-card {
-  background: #ffffff;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.place-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-}
-
-.place-card a {
-  text-decoration: none;
-  color: inherit;
-  display: block;
-}
-
-.place-card img {
-  width: 100%;
-  height: 200px; /* Uniform image height */
-  object-fit: cover;
-  display: block;
-}
-
-.place-info {
-  padding: 18px 20px;
-  text-align: left;
-}
-
-.place-info h3 {
-  margin: 0 0 6px 0;
-  font-size: 20px;
-  color: #222;
-}
-
-.place-info p {
-  margin: 0;
-  font-size: 14px;
-  color: #666;
-  font-weight: 500;
-}
-
-/* Responsive check: If viewed on a smaller tablet/phone screen, 
-   it safely switches to 2 columns or 1 column so nothing gets squished */
 @media (max-width: 768px) {
   .places-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -66,12 +41,146 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Postage-stamp card without broken CSS mask warping */
+.place-card {
+  position: relative;
+  isolation: isolate;
+  padding: 16px;
+  background-color: var(--surface-card, #FFFFFF);
+  border: 2px dashed var(--terracotta, #B84A39);
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 6px var(--bg-sandstone, #FAF7F2),
+    0 8px 20px rgba(27, 77, 62, 0.12);
+  -webkit-mask-image: none;
+  mask-image: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.place-card::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  z-index: -1;
+  border-radius: 10px;
+  background-color: var(--surface-card, #FFFFFF);
+  background-image: radial-gradient(circle, transparent 5px, var(--surface-card, #FFFFFF) 5.5px);
+  background-size: 18px 18px;
+  background-position: -9px -9px;
+  filter: drop-shadow(0 6px 14px rgba(27, 77, 62, 0.14));
+  pointer-events: none;
+}
+
+/* Rotating dashed border accent on hover/focus (never disappears) */
+.place-card::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 12px;
+  border: 2.5px dashed var(--terracotta, #B84A39);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity 0.25s ease;
+}
+
+.place-card:hover,
+.place-card:focus-within {
+  transform: translateY(-5px);
+  border-color: var(--cedar-green, #1B4D3E);
+  box-shadow:
+    0 0 0 6px var(--bg-sandstone, #FAF7F2),
+    0 14px 28px rgba(27, 77, 62, 0.18);
+}
+
+.place-card:hover::after,
+.place-card:focus-within::after {
+  opacity: 1;
+  animation: lbnan-stamp-dash-spin 7s linear infinite;
+}
+
+@keyframes lbnan-stamp-dash-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.place-card a {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.place-card-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  border: 3px solid var(--cedar-green, #1B4D3E);
+  outline: 2px solid var(--bg-sandstone, #FAF7F2);
+  outline-offset: -5px;
+}
+
+.place-card img,
+.place-card-media img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.place-card-media img {
+  border: 0;
+  outline: 0;
+}
+
+.place-info {
+  padding: 18px 20px 6px;
+  text-align: left;
+}
+
+.place-info h3 {
+  margin: 0 0 6px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 20px;
+  color: var(--cedar-green, #1B4D3E);
+  letter-spacing: normal;
+  font-stretch: normal;
+}
+
+.place-info p {
+  margin: 0;
+  font-family: "Poppins", system-ui, -apple-system, Arial, sans-serif;
+  font-size: 14px;
+  color: var(--ink-muted, #5A625E);
+  font-weight: 500;
+  letter-spacing: normal;
+}
+
+.stamp-tag {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-family: "Amiri", serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: var(--terracotta, #B84A39);
+  border: 1.5px solid var(--terracotta, #B84A39);
+  border-radius: 999px;
+  padding: 0.1rem 0.65rem;
+  opacity: 0.9;
+}
+
+/* Save Trip & Saved Trips UI (aligned with L'bnan palette) */
 .save-trip-btn {
   padding: 8px 16px;
-  border: 1.5px solid #c01616;
+  border: 1.5px solid var(--terracotta, #B84A39);
   border-radius: 999px;
-  background-color: #ffffff;
-  color: #c01616;
+  background-color: var(--surface-card, #FFFFFF);
+  color: var(--terracotta, #B84A39);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -79,22 +188,23 @@
 }
 
 .save-trip-btn:hover {
-  background-color: #fdf2f2;
+  background-color: rgba(184, 74, 57, 0.08);
 }
 
 .save-trip-btn.saved {
-  background-color: #c01616;
-  color: #ffffff;
+  background-color: var(--cedar-green, #1B4D3E);
+  border-color: var(--cedar-green, #1B4D3E);
+  color: var(--bg-sandstone, #FAF7F2);
 }
 
 .saved-trips-section {
   max-width: 900px;
   margin: 40px auto;
   padding: 20px 24px;
-  background: #ffffff;
-  border: 1px solid #e6e6e6;
+  background: var(--surface-card, #FFFFFF);
+  border: 1.5px solid var(--border-sand, #E6DDD0);
   border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 6px 18px rgba(27, 77, 62, 0.08);
 }
 
 .saved-trips-header {
@@ -110,7 +220,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 10px 0;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid var(--border-sand, #E6DDD0);
 }
 
 .saved-trip-item:last-child {
@@ -118,39 +228,285 @@
 }
 
 .saved-trip-item a {
-  color: #222;
+  color: var(--cedar-green-dark, #12362B);
   font-weight: 600;
   text-decoration: none;
 }
 
 .saved-trip-item a:hover {
-  color: #c01616;
+  color: var(--terracotta, #B84A39);
 }
 
 .trip-city {
   margin-right: auto;
   font-size: 13px;
-  color: #666;
+  color: var(--ink-muted, #5A625E);
 }
 
 .remove-trip-btn,
 .clear-trips-btn {
   padding: 6px 12px;
-  border: 1px solid #dcdcdc;
+  border: 1px solid var(--border-sand, #E6DDD0);
   border-radius: 8px;
-  background: #f8f8f8;
-  color: #333;
+  background: var(--bg-sandstone, #FAF7F2);
+  color: var(--cedar-green-dark, #12362B);
   font-size: 13px;
   cursor: pointer;
 }
 
 .remove-trip-btn:hover,
 .clear-trips-btn:hover {
-  background: #eee;
+  background: rgba(27, 77, 62, 0.08);
 }
 
 .trip-empty {
-  color: #666;
+  color: var(--ink-muted, #5A625E);
   font-size: 14px;
   margin: 0;
+}
+
+/* Lebanese cartographic & tile-framed Bookmarks tab on places.html */
+.places-tabs {
+  max-width: 1120px;
+  margin: 24px auto 0;
+  padding: 0 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.places-tab-btn {
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 2px solid var(--cedar-green, #1B4D3E);
+  background: var(--bg-sandstone, #FAF7F2);
+  color: var(--cedar-green-dark, #12362B);
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 700;
+  font-size: 0.96rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.places-tab-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--terracotta, #B84A39);
+}
+
+.places-tab-btn.is-active {
+  background: var(--cedar-green, #1B4D3E);
+  border-color: var(--cedar-green, #1B4D3E);
+  color: #FAF7F2;
+  box-shadow: 0 6px 16px rgba(27, 77, 62, 0.2);
+}
+
+.lbnan-bookmarks-panel {
+  max-width: 1120px;
+  margin: 24px auto 48px;
+  padding: 26px 28px;
+  background: var(--surface-card, #FFFFFF);
+  border: 2px solid var(--border-sand, #E6DDD0);
+  border-top: 6px solid var(--terracotta, #B84A39);
+  border-radius: 14px;
+  box-shadow: 0 14px 30px rgba(31, 36, 33, 0.1);
+  background-image:
+    linear-gradient(90deg, var(--cedar-green, #1B4D3E) 0 10px, var(--terracotta, #B84A39) 10px 20px, var(--bg-sandstone, #FAF7F2) 20px 24px);
+  background-size: 24px 5px;
+  background-repeat: repeat-x;
+  background-position: top left;
+}
+
+.bookmarks-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1.5px dashed var(--border-sand, #E6DDD0);
+}
+
+.bookmarks-kicker {
+  margin: 0 0 4px;
+  font-family: "Amiri", serif;
+  font-size: 0.95rem;
+  color: var(--terracotta, #B84A39);
+  letter-spacing: 0.04em;
+}
+
+.bookmarks-header h2 {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.8rem;
+  color: var(--cedar-green, #1B4D3E);
+}
+
+.bookmarks-subtitle {
+  margin: 4px 0 0;
+  color: var(--ink-muted, #5A625E);
+  font-size: 0.92rem;
+}
+
+.clear-bookmarks-btn {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--terracotta, #B84A39);
+  background: var(--bg-sandstone, #FAF7F2);
+  color: var(--terracotta, #B84A39);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.clear-bookmarks-btn:hover {
+  background: var(--terracotta, #B84A39);
+  color: #FFFFFF;
+}
+
+.bookmarks-list {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.bookmark-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: var(--bg-sandstone, #FAF7F2);
+  border: 1.5px solid var(--border-sand, #E6DDD0);
+  border-left: 5px solid var(--cedar-green, #1B4D3E);
+}
+
+.bookmark-item--empty {
+  grid-column: 1 / -1;
+  justify-content: center;
+  color: var(--ink-muted, #5A625E);
+}
+
+.bookmark-place-tag {
+  display: inline-block;
+  margin-bottom: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: rgba(184, 74, 57, 0.12);
+  color: var(--terracotta, #B84A39);
+}
+
+.bookmark-title-link {
+  display: block;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--cedar-green-dark, #12362B);
+  text-decoration: none;
+}
+
+.bookmark-title-link:hover {
+  text-decoration: underline;
+  color: var(--terracotta, #B84A39);
+}
+
+.bookmark-remove-btn {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--cedar-green, #1B4D3E);
+  background: #FFFFFF;
+  color: var(--cedar-green, #1B4D3E);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.bookmark-remove-btn:hover {
+  background: var(--cedar-green, #1B4D3E);
+  color: #FFFFFF;
+}
+
+@media (max-width: 780px) {
+  .bookmarks-list {
+    grid-template-columns: 1fr;
+  }
+  .bookmarks-header {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .place-card:hover::after,
+  .place-card:focus-within::after {
+    animation: none;
+  }
+}
+.place-card {
+  position: relative;
+  isolation: isolate;
+  padding: 16px;
+  background-color: var(--surface-card, #FFFFFF);
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 6px var(--bg-sandstone, #FAF7F2),
+    0 8px 20px rgba(27, 77, 62, 0.12);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.place-card:hover,
+.place-card:focus-within {
+  transform: translateY(-5px);
+  box-shadow:
+    0 0 0 6px var(--bg-sandstone, #FAF7F2),
+    0 14px 28px rgba(27, 77, 62, 0.18);
+}
+
+/* Always-visible dotted/dashed stamp frame */
+.stamp-border-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+  overflow: visible;
+}
+
+.stamp-border-rect {
+  fill: none;
+  stroke: var(--terracotta, #B84A39);
+  stroke-width: 2.5;
+  stroke-dasharray: 2 7; /* dotted postage-stamp feel; use 8 6 for dashes */
+  stroke-linecap: round;
+  stroke-dashoffset: 0;
+  transition: stroke 0.25s ease, stroke-dashoffset 0.35s ease-out;
+}
+
+.place-card:hover .stamp-border-rect,
+.place-card:focus-within .stamp-border-rect {
+  stroke: var(--cedar-green, #1B4D3E);
+  transition: stroke 0.25s ease;
+  animation: lbnan-stamp-march 1.1s linear infinite;
+}
+
+@keyframes lbnan-stamp-march {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -36; /* multiple of (dash + gap) so the loop is seamless */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .place-card:hover .stamp-border-rect,
+  .place-card:focus-within .stamp-border-rect {
+    animation: none;
+  }
 }

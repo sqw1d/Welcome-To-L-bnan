@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deir el-Qamar Village Walk — L'bnan</title>
+    <link rel="icon" type="image/x-icon" href="../Image/Gelato_Page_Link-removebg-preview.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Playfair+Display:wght@600;700&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+    <link rel="stylesheet" href="../navBar.css">
+    <link rel="stylesheet" href="../culture-theme.css">
+    <link rel="stylesheet" href="../Places/place-detail.css">
+    <link rel="stylesheet" href="activity-detail.css">
+</head>
+<body
+    class="lbnan-culture activity-page"
+    data-activity-id="chouf-deir-el-qamar-walk"
+    data-activity-title="Deir el-Qamar Village Walk"
+    data-place-name="Chouf"
+    data-place-url="Places/place6.html"
+    data-lat="33.6972"
+    data-lng="35.5606"
+    data-zoom="16"
+    data-google-maps-url="https://www.google.com/maps/search/?api=1&amp;query=33.6972,35.5606"
+    data-google-reviews-url="https://www.google.com/maps/search/?api=1&amp;query=Deir+el+Qamar+Chouf+Lebanon+reviews"
+    data-photos='[
+        {"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Deir%20al-Qamar%20Libanon%20086.jpg?width=900","caption":"Stone residences &amp; historic lanes of Deir el-Qamar","source":"Wikimedia Commons · Category:Deir al-Qamar"},
+        {"src":"https://commons.wikimedia.org/wiki/Special:FilePath/DeirAlQamar-Saidet.jpg?width=900","caption":"Saydet et-Talle church &amp; village heritage in Deir el-Qamar","source":"Wikimedia Commons · Category:Deir al-Qamar"}
+    ]'
+    data-google-reviews='[
+        {"author":"Hadi M.","rating":"★★★★★","date":"2 months ago","text":"One of the most atmospheric villages in Mount Lebanon—walking the square and old stone alleys feels unhurried."},
+        {"author":"Celine R.","rating":"★★★★★","date":"4 months ago","text":"Easy to combine with Beiteddine Palace just up the road; grab coffee by the square and check local opening hours."},
+        {"author":"Walid K.","rating":"★★★★☆","date":"6 months ago","text":"Rich emirate history with carved facades, terraces, and great viewpoints over the Chouf hills."}
+    ]'
+>
+    <nav class="site-nav" aria-label="Main navigation">
+        <a href="../home.html" class="nav-brand">
+            <img src="../Image/Gelato_Page_Link-removebg-preview.png" alt="L'bnan logo" class="nav-logo">
+            <span>L'bnan</span>
+        </a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation">&#9776;</button>
+        <ul class="nav-links" id="navMenu">
+            <li><a href="../home.html">Home</a></li>
+            <li><a href="../history.html">History</a></li>
+            <li><a href="../places.html" class="active">Places</a></li>
+            <li><a href="../animation.html">Animation</a></li>
+            <li><a href="../aboutUs.html">About Us</a></li>
+            <li><a href="../contactUs.html">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <main class="activity-shell">
+        <div class="activity-breadcrumb">
+            <a href="../places.html">Places</a>
+            <span>/</span>
+            <a href="../Places/place6.html">Chouf</a>
+            <span>/</span>
+            <span>Deir el-Qamar Village Walk</span>
+        </div>
+
+        <section class="activity-hero-frame lbnan-tile-band" aria-label="Activity overview and photo gallery">
+            <div class="activity-hero-info">
+                <p class="activity-arabic">جولة في دير القمر · الشوف</p>
+                <h1>Deir el-Qamar Village Walk</h1>
+                <p class="activity-place-tag">Chouf · Historic Emirate Capital</p>
+                <p class="activity-lead">
+                    A walkable heritage village in the Chouf mountains that served as a former seat of Mount Lebanon's emirs, framed by honey-toned stone arcades, public squares, and hillside lanes.
+                </p>
+
+                <div class="activity-meta-row">
+                    <div class="activity-badge-rating">
+                        <span class="stars">★★★★★</span>
+                        <strong>4.8</strong>
+                        <span>(Google &amp; Local)</span>
+                    </div>
+                    <button
+                        type="button"
+                        class="bookmark-btn"
+                        data-activity-id="chouf-deir-el-qamar-walk"
+                        data-activity-title="Deir el-Qamar Village Walk"
+                        data-place-name="Chouf"
+                        data-place-url="Activities/chouf3.html"
+                    >
+                        Bookmark
+                    </button>
+                    <a
+                        id="heroGoogleMapsLink"
+                        class="gmaps-pill-link"
+                        href="https://www.google.com/maps/search/?api=1&amp;query=33.6972,35.5606"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Open in Google Maps ↗
+                    </a>
+                </div>
+            </div>
+
+            <aside class="vertical-gallery" aria-label="Deir el-Qamar Village Walk gallery">
+                <div class="gallery-header">
+                    <span>Review Gallery</span>
+                    <span id="galleryCounter">1 / 2</span>
+                </div>
+                <button type="button" id="galleryStageBtn" class="gallery-stage" title="Click for next photo">
+                    <img id="galleryActiveImg" src="https://commons.wikimedia.org/wiki/Special:FilePath/Deir%20al-Qamar%20Libanon%20086.jpg?width=900" alt="Stone residences and historic lanes of Deir el-Qamar">
+                </button>
+                <div class="gallery-caption-box">
+                    <p id="galleryCaption">Stone residences &amp; historic lanes of Deir el-Qamar</p>
+                    <small id="gallerySource">Wikimedia Commons · Category:Deir al-Qamar</small>
+                </div>
+                <div id="galleryThumbs" class="gallery-thumbs" role="tablist" aria-label="Select photo"></div>
+            </aside>
+        </section>
+
+        <section class="activity-card-section lbnan-tile-band">
+            <div class="section-heading-row">
+                <h2>Things to Do on a Village Walk</h2>
+                <span class="section-arabic-tag">أبرز الأنشطة</span>
+            </div>
+            <ul class="things-to-do-list">
+                <li><strong>Central Square Loop:</strong> Start around the historic village square to take in the surrounding stone facades and arcades.</li>
+                <li><strong>Emirate-Era Details:</strong> Look for arched portals, carved window surrounds, and stepped hillside alleys.</li>
+                <li><strong>Sacred &amp; Civic Landmarks:</strong> Spot neighborhood churches and historic civic buildings tucked along the ridge.</li>
+                <li><strong>Palace Connection:</strong> Continue a short drive east to Beiteddine Palace to complete the Chouf heritage pairing.</li>
+            </ul>
+        </section>
+
+        <section class="map-section">
+            <div class="section-heading-row">
+                <h2>Exact Pin Location</h2>
+                <a
+                    id="mapGoogleMapsLink"
+                    class="gmaps-inline-link"
+                    href="https://www.google.com/maps/search/?api=1&amp;query=33.6972,35.5606"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Directions on Google Maps ↗
+                </a>
+            </div>
+            <div class="map-frame">
+                <div class="map-compass" aria-hidden="true">
+                    <svg viewBox="0 0 64 64">
+                        <circle cx="32" cy="32" r="28" fill="none" stroke="#1B4D3E" stroke-width="1.5"/>
+                        <polygon points="32,6 37,32 32,27 27,32" fill="#B84A39"/>
+                        <polygon points="32,58 37,32 32,37 27,32" fill="#1B4D3E"/>
+                        <text x="32" y="15" text-anchor="middle" font-size="8" font-weight="700" fill="#1B4D3E">N</text>
+                    </svg>
+                </div>
+                <div class="map-container">
+                    <div id="activityMap" class="leaflet-map"></div>
+                </div>
+                <div class="map-border-legend">
+                    <span class="legend-item"><span class="legend-swatch legend-swatch--pin"></span>Deir el-Qamar Pin</span>
+                    <span class="legend-item"><span class="legend-swatch legend-swatch--coast"></span>33.6972° N, 35.5606° E</span>
+                    <span class="legend-note">دير القمر</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="activity-card-section reviews-section lbnan-tile-band">
+            <div class="reviews-tabs-bar" role="tablist" aria-label="Reviews source">
+                <button type="button" id="tabGoogleReviews" class="review-tab-btn is-active" role="tab" aria-selected="true">
+                    Google Reviews <span id="googleCountBadge">3</span>
+                </button>
+                <button type="button" id="tabUserReviews" class="review-tab-btn" role="tab" aria-selected="false">
+                    Website User Reviews <span id="userCountBadge">0</span>
+                </button>
+            </div>
+
+            <div id="panelGoogleReviews" class="review-panel" role="tabpanel">
+                <div class="reviews-external-bar">
+                    <span>Showing curated highlights. Open Google Maps for live review photos.</span>
+                    <a
+                        id="googleReviewsExternalLink"
+                        class="gmaps-inline-link"
+                        href="https://www.google.com/maps/search/?api=1&amp;query=Deir+el+Qamar+Chouf+Lebanon+reviews"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Read All Google Maps Reviews ↗
+                    </a>
+                </div>
+                <div id="googleReviewsList" class="reviews-stack"></div>
+            </div>
+
+            <div id="panelUserReviews" class="review-panel" role="tabpanel" hidden>
+                <div id="userReviewsList" class="reviews-stack"></div>
+
+                <form id="addUserReviewForm" class="add-review-form">
+                    <h3>Add Your Website Review</h3>
+                    <div class="form-grid">
+                        <label>
+                            Your Name
+                            <input type="text" id="reviewerName" required maxlength="60" placeholder="e.g. Maya K.">
+                        </label>
+                        <label>
+                            Rating
+                            <select id="reviewerRating">
+                                <option value="5">★★★★★ (5/5)</option>
+                                <option value="4">★★★★☆ (4/5)</option>
+                                <option value="3">★★★☆☆ (3/5)</option>
+                                <option value="2">★★☆☆☆ (2/5)</option>
+                                <option value="1">★☆☆☆☆ (1/5)</option>
+                            </select>
+                        </label>
+                    </div>
+                    <label>
+                        Your Review
+                        <textarea id="reviewerText" rows="3" required maxlength="500" placeholder="Share your experience walking through Deir el-Qamar..."></textarea>
+                    </label>
+                    <button type="submit" class="submit-review-btn">Post Website Review</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="../nav.js" defer></script>
+    <script src="../place-bookmarks.js" defer></script>
+    <script src="activity-detail.js"></script>
+</body>
+</html>

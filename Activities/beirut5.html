@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sursock Museum Tour — L'bnan</title>
+    <link rel="icon" type="image/x-icon" href="../Image/Gelato_Page_Link-removebg-preview.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Playfair+Display:wght@600;700&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+    <link rel="stylesheet" href="../navBar.css">
+    <link rel="stylesheet" href="../culture-theme.css">
+    <link rel="stylesheet" href="../Places/place-detail.css">
+    <link rel="stylesheet" href="activity-detail.css">
+</head>
+<body
+    class="lbnan-culture activity-page"
+    data-activity-id="beirut-sursock"
+    data-activity-title="Sursock Museum Tour"
+    data-place-name="Beirut"
+    data-place-url="Places/place1.html"
+    data-lat="33.89295"
+    data-lng="35.51623"
+    data-zoom="16"
+    data-google-maps-url="https://www.google.com/maps/search/?api=1&amp;query=33.89295,35.51623"
+    data-google-reviews-url="https://www.google.com/maps/search/?api=1&amp;query=Sursock+Museum+Beirut+reviews+Lebanon"
+    data-photos='[
+        {"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Sursock%20Museum%2C%20Beirut%2C%202017.jpg","caption":"Sursock Museum villa facade & courtyard in Achrafieh","source":"Wikimedia Commons · Sursock Museum 2017"},
+        {"src":"https://commons.wikimedia.org/wiki/Special:FilePath/The%20Sursock%20Museum%20by%20night.jpg","caption":"Illuminated facade and gardens at night","source":"Wikimedia Commons · Sursock Museum by Night"},
+        {"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Beirut%20-%20Sursock%20Museum%201970.jpg","caption":"Historic view of the Nicolas Ibrahim Sursock Museum","source":"Wikimedia Commons · Sursock Museum 1970"}
+    ]'
+    data-google-reviews='[
+        {"author":"Salma K.","rating":"★★★★★","date":"2 months ago","text":"One of the most graceful mansions in Beirut. The light inside the galleries and the garden terrace make it unforgettable."},
+        {"author":"Marc D.","rating":"★★★★★","date":"4 months ago","text":"Thoughtful modern and contemporary Lebanese exhibitions inside an Italianate-Ottoman villa."},
+        {"author":"Hala R.","rating":"★★★★☆","date":"6 months ago","text":"Easy walk from Gemmayzeh via the Saint Nicolas stairs; check exhibition hours before going."}
+    ]'
+>
+    <nav class="site-nav" aria-label="Main navigation">
+        <a href="../home.html" class="nav-brand">
+            <img src="../Image/Gelato_Page_Link-removebg-preview.png" alt="L'bnan logo" class="nav-logo">
+            <span>L'bnan</span>
+        </a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation">&#9776;</button>
+        <ul class="nav-links" id="navMenu">
+            <li><a href="../home.html">Home</a></li>
+            <li><a href="../history.html">History</a></li>
+            <li><a href="../places.html" class="active">Places</a></li>
+            <li><a href="../animation.html">Animation</a></li>
+            <li><a href="../aboutUs.html">About Us</a></li>
+            <li><a href="../contactUs.html">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <main class="activity-shell">
+        <div class="activity-breadcrumb">
+            <a href="../places.html">Places</a>
+            <span>/</span>
+            <a href="../Places/place1.html">Beirut</a>
+            <span>/</span>
+            <span>Sursock Museum Tour</span>
+        </div>
+
+        <section class="activity-hero-frame lbnan-tile-band" aria-label="Activity overview and photo gallery">
+            <div class="activity-hero-info">
+                <p class="activity-arabic">متحف سرسق · فن حديث ومعاصر</p>
+                <h1>Sursock Museum Tour</h1>
+                <p class="activity-place-tag">Beirut · Rue Sursock, Achrafieh</p>
+                <p class="activity-lead">
+                    A landmark modern and contemporary art museum housed in a 1912 mansion blending Venetian, Ottoman, and Lebanese architectural traditions.
+                </p>
+
+                <div class="activity-meta-row">
+                    <div class="activity-badge-rating">
+                        <span class="stars">★★★★★</span>
+                        <strong>4.9</strong>
+                        <span>(Google &amp; Local)</span>
+                    </div>
+                    <button
+                        type="button"
+                        class="bookmark-btn"
+                        data-activity-id="beirut-sursock"
+                        data-activity-title="Sursock Museum Tour"
+                        data-place-name="Beirut"
+                        data-place-url="Activities/beirut5.html"
+                    >
+                        Bookmark
+                    </button>
+                    <a
+                        id="heroGoogleMapsLink"
+                        class="gmaps-pill-link"
+                        href="https://www.google.com/maps/search/?api=1&amp;query=33.89295,35.51623"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Open in Google Maps ↗
+                    </a>
+                </div>
+            </div>
+
+            <aside class="vertical-gallery" aria-label="Sursock Museum gallery">
+                <div class="gallery-header">
+                    <span>Review Gallery</span>
+                    <span id="galleryCounter">1 / 3</span>
+                </div>
+                <button type="button" id="galleryStageBtn" class="gallery-stage" title="Click for next photo">
+                    <img id="galleryActiveImg" src="https://commons.wikimedia.org/wiki/Special:FilePath/Sursock%20Museum%2C%20Beirut%2C%202017.jpg" alt="Sursock Museum villa facade and courtyard in Achrafieh">
+                </button>
+                <div class="gallery-caption-box">
+                    <p id="galleryCaption">Sursock Museum villa facade &amp; courtyard in Achrafieh</p>
+                    <small id="gallerySource">Wikimedia Commons · Sursock Museum 2017</small>
+                </div>
+                <div id="galleryThumbs" class="gallery-thumbs" role="tablist" aria-label="Select photo"></div>
+            </aside>
+        </section>
+
+        <section class="activity-card-section lbnan-tile-band">
+            <div class="section-heading-row">
+                <h2>Things to Do at Sursock Museum</h2>
+                <span class="section-arabic-tag">أبرز الأنشطة</span>
+            </div>
+            <ul class="things-to-do-list">
+                <li><strong>Permanent &amp; Rotating Shows:</strong> Explore modern Lebanese painting, sculpture, and contemporary installations.</li>
+                <li><strong>Marble Staircase &amp; Arches:</strong> Pause to admire the villa's proportions, tilework, and historic reception rooms.</li>
+                <li><strong>Garden &amp; Terrace Break:</strong> Unwind outside overlooking the surrounding Achrafieh slopes.</li>
+                <li><strong>St. Nicolas Stairs Approach:</strong> Walk up from Gemmayzeh for one of East Beirut's best approaches.</li>
+            </ul>
+        </section>
+
+        <section class="map-section">
+            <div class="section-heading-row">
+                <h2>Exact Pin Location</h2>
+                <a
+                    id="mapGoogleMapsLink"
+                    class="gmaps-inline-link"
+                    href="https://www.google.com/maps/search/?api=1&amp;query=33.89295,35.51623"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Directions on Google Maps ↗
+                </a>
+            </div>
+            <div class="map-frame">
+                <div class="map-compass" aria-hidden="true">
+                    <svg viewBox="0 0 64 64">
+                        <circle cx="32" cy="32" r="28" fill="none" stroke="#1B4D3E" stroke-width="1.5"/>
+                        <polygon points="32,6 37,32 32,27 27,32" fill="#B84A39"/>
+                        <polygon points="32,58 37,32 32,37 27,32" fill="#1B4D3E"/>
+                        <text x="32" y="15" text-anchor="middle" font-size="8" font-weight="700" fill="#1B4D3E">N</text>
+                    </svg>
+                </div>
+                <div class="map-container">
+                    <div id="activityMap" class="leaflet-map"></div>
+                </div>
+                <div class="map-border-legend">
+                    <span class="legend-item"><span class="legend-swatch legend-swatch--pin"></span>Sursock Museum Pin</span>
+                    <span class="legend-item"><span class="legend-swatch legend-swatch--coast"></span>33.8930° N, 35.5162° E</span>
+                    <span class="legend-note">متحف سرسق</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="activity-card-section reviews-section lbnan-tile-band">
+            <div class="reviews-tabs-bar" role="tablist" aria-label="Reviews source">
+                <button type="button" id="tabGoogleReviews" class="review-tab-btn is-active" role="tab" aria-selected="true">
+                    Google Reviews <span id="googleCountBadge">3</span>
+                </button>
+                <button type="button" id="tabUserReviews" class="review-tab-btn" role="tab" aria-selected="false">
+                    Website User Reviews <span id="userCountBadge">0</span>
+                </button>
+            </div>
+
+            <div id="panelGoogleReviews" class="review-panel" role="tabpanel">
+                <div class="reviews-external-bar">
+                    <span>Showing curated highlights. Open Google Maps for live review photos.</span>
+                    <a
+                        id="googleReviewsExternalLink"
+                        class="gmaps-inline-link"
+                        href="https://www.google.com/maps/search/?api=1&amp;query=Sursock+Museum+Beirut+reviews+Lebanon"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Read All Google Maps Reviews ↗
+                    </a>
+                </div>
+                <div id="googleReviewsList" class="reviews-stack"></div>
+            </div>
+
+            <div id="panelUserReviews" class="review-panel" role="tabpanel" hidden>
+                <div id="userReviewsList" class="reviews-stack"></div>
+
+                <form id="addUserReviewForm" class="add-review-form">
+                    <h3>Add Your Website Review</h3>
+                    <div class="form-grid">
+                        <label>
+                            Your Name
+                            <input type="text" id="reviewerName" required maxlength="60" placeholder="e.g. Maya K.">
+                        </label>
+                        <label>
+                            Rating
+                            <select id="reviewerRating">
+                                <option value="5">★★★★★ (5/5)</option>
+                                <option value="4">★★★★☆ (4/5)</option>
+                                <option value="3">★★★☆☆ (3/5)</option>
+                                <option value="2">★★☆☆☆ (2/5)</option>
+                                <option value="1">★☆☆☆☆ (1/5)</option>
+                            </select>
+                        </label>
+                    </div>
+                    <label>
+                        Your Review
+                        <textarea id="reviewerText" rows="3" required maxlength="500" placeholder="Share your experience at the Sursock Museum..."></textarea>
+                    </label>
+                    <button type="submit" class="submit-review-btn">Post Website Review</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="../nav.js" defer></script>
+    <script src="../place-bookmarks.js" defer></script>
+    <script src="activity-detail.js"></script>
+</body>
+</html>

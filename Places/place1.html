@@ -3,180 +3,182 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Beirut - L'bnan</title>
+    <title>Beirut — L'bnan</title>
+    <link rel="icon" type="image/x-icon" href="../Image/Gelato_Page_Link-removebg-preview.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Playfair+Display:wght@600;700&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
     <link rel="stylesheet" href="../navBar.css">
-    <link rel="icon" type="image/x-icon" href="Image/Gelato_Page_Link-removebg-preview.png">
-    <link rel="stylesheet" href="place1.css">
-    <link rel="stylesheet" href="place1.css">
+    <link rel="stylesheet" href="../culture-theme.css">
+    <link rel="stylesheet" href="place-detail.css">
 </head>
-<body>
+<body class="lbnan-culture place-detail-page">
+    <nav class="site-nav" aria-label="Main navigation">
+        <a href="../home.html" class="nav-brand">
+            <img src="../Image/Gelato_Page_Link-removebg-preview.png" alt="L'bnan logo" class="nav-logo">
+            <span>L'bnan</span>
+        </a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation">&#9776;</button>
+        <ul class="nav-links" id="navMenu">
+            <li><a href="../home.html">Home</a></li>
+            <li><a href="../history.html">History</a></li>
+            <li><a href="../places.html" class="active">Places</a></li>
+            <li><a href="../animation.html">Animation</a></li>
+            <li><a href="../aboutUs.html">About Us</a></li>
+            <li><a href="../contactUs.html">Contact Us</a></li>
+        </ul>
+    </nav>
 
- <nav class="site-nav" aria-label="Main navigation">
-    <a href="home.html" class="nav-brand">
-        <img src="Image/Gelato_Page_Link-removebg-preview.png" alt="L'bnan logo" class="nav-logo">
-        <span>L'bnan</span>
-    </a>
-
-    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation">
-        &#9776;
-    </button>
-
-    <ul class="nav-links" id="navMenu">
-        <li><a href="home.html">Home</a></li>
-        <li><a href="history.html">History</a></li>
-        <li><a href="places.html"class="active">Places</a></li>
-        <li><a href="animation.html">Animation</a></li>
-        <li><a href="aboutUs.html">About Us</a></li>
-        <li><a href="contactUs.html">Contact Us</a></li>
-    </ul>
-</nav>
-    <!-- 1. Edge-to-Edge Hero Image (0 margin from navbar) -->
     <div class="hero-image-container">
         <img src="../Image/beirut.jpg" alt="Beirut" class="hero-img">
     </div>
 
-    <!-- 2. Title Box -->
     <div class="title-box">
         <h1>Beirut</h1>
+        <p class="arabic-place-title">بيروت</p>
         <p class="subtitle">Explore the vibrant capital of Lebanon</p>
     </div>
 
-    <!-- Main Content Wrapper -->
     <main class="page-content">
-
-        <!-- 3. Activities Section -->
         <section class="activities-section">
             <h2>Activities</h2>
             <div class="activities-list">
-                <!-- Activity 1 -->
-                <a href="#" class="activity-box">
-                    <div class="activity-details">
+                <div class="activity-box">
+                    <a href="../Activities/beirut1.html" class="activity-details activity-link">
                         <h3>Walk along Beirut Corniche</h3>
                         <p>Enjoy a scenic seaside stroll overlooking the Mediterranean Sea and Pigeon Rocks.</p>
+                    </a>
+                    <div class="activity-side">
+                        <div class="activity-rating"><span class="stars">★★★★★</span><span class="score">4.9</span></div>
+                        <button type="button" class="bookmark-btn" data-activity-id="beirut-corniche" data-activity-title="Walk along Beirut Corniche" data-place-name="Beirut" data-place-url="Activities/beirut1.html">Bookmark</button>
                     </div>
-                    <div class="activity-rating"><span class="stars">★★★★★</span><span class="score">4.9</span></div>
-                </a>
-
-                <!-- Activity 2 -->
-                <a href="#" class="activity-box">
-                    <div class="activity-details">
+                </div>
+                <div class="activity-box">
+                    <a href="../Activities/beirut2.html" class="activity-details activity-link">
                         <h3>National Museum of Beirut</h3>
                         <p>Discover thousands of years of Phoenician and regional history artifacts.</p>
+                    </a>
+                    <div class="activity-side">
+                        <div class="activity-rating"><span class="stars">★★★★☆</span><span class="score">4.6</span></div>
+                        <button type="button" class="bookmark-btn" data-activity-id="beirut-museum" data-activity-title="National Museum of Beirut" data-place-name="Beirut" data-place-url="Activities/beirut2.html">Bookmark</button>
                     </div>
-                    <div class="activity-rating"><span class="stars">★★★★☆</span><span class="score">4.6</span></div>
-                </a>
-
-                <!-- Activity 3 -->
-                <a href="#" class="activity-box">
-                    <div class="activity-details">
-                        <h3>Explore Gemmayzeh & Mar Mikhael</h3>
+                </div>
+                <div class="activity-box">
+                    <a href="../Activities/beirut3.html" class="activity-details activity-link">
+                        <h3>Explore Gemmayzeh &amp; Mar Mikhael</h3>
                         <p>Experience local cafes, colorful heritage architecture, and vibrant nightlife.</p>
+                    </a>
+                    <div class="activity-side">
+                        <div class="activity-rating"><span class="stars">★★★★★</span><span class="score">4.8</span></div>
+                        <button type="button" class="bookmark-btn" data-activity-id="beirut-gemmayzeh" data-activity-title="Explore Gemmayzeh & Mar Mikhael" data-place-name="Beirut" data-place-url="Activities/beirut3.html">Bookmark</button>
                     </div>
-                    <div class="activity-rating"><span class="stars">★★★★★</span><span class="score">4.8</span></div>
-                </a>
-
-                <!-- Activity 4 -->
-                <a href="#" class="activity-box">
-                    <div class="activity-details">
-                        <h3>Visit Beirut Souks & Downtown</h3>
+                </div>
+                <div class="activity-box">
+                    <a href="../Activities/beirut4.html" class="activity-details activity-link">
+                        <h3>Visit Beirut Souks &amp; Downtown</h3>
                         <p>Shop and wander through the modernly rebuilt historic commercial heart of the capital.</p>
+                    </a>
+                    <div class="activity-side">
+                        <div class="activity-rating"><span class="stars">★★★★☆</span><span class="score">4.7</span></div>
+                        <button type="button" class="bookmark-btn" data-activity-id="beirut-souks" data-activity-title="Visit Beirut Souks & Downtown" data-place-name="Beirut" data-place-url="Activities/beirut4.html">Bookmark</button>
                     </div>
-                    <div class="activity-rating"><span class="stars">★★★★☆</span><span class="score">4.7</span></div>
-                </a>
-
-                <!-- Activity 5 -->
-                <a href="#" class="activity-box">
-                    <div class="activity-details">
+                </div>
+                <div class="activity-box">
+                    <a href="../Activities/beirut5.html" class="activity-details activity-link">
                         <h3>Sursock Museum Tour</h3>
-                        <p>Admire contemporary art and rotating exhibitions inside a stunning 19th-century aristocratic mansion.</p>
+                        <p>Admire contemporary art and rotating exhibitions inside a stunning 19th-century mansion.</p>
+                    </a>
+                    <div class="activity-side">
+                        <div class="activity-rating"><span class="stars">★★★★★</span><span class="score">4.9</span></div>
+                        <button type="button" class="bookmark-btn" data-activity-id="beirut-sursock" data-activity-title="Sursock Museum Tour" data-place-name="Beirut" data-place-url="Activities/beirut5.html">Bookmark</button>
                     </div>
-                    <div class="activity-rating"><span class="stars">★★★★★</span><span class="score">4.9</span></div>
-                </a>
+                </div>
             </div>
         </section>
 
-        <!-- 4. Recommended Months to Visit (Horizontal Table) -->
         <section class="months-section">
             <h2>Recommended Months to Visit</h2>
-            <div class="months-table-container">
-                <table class="months-table">
-                    <tr>
-                        <td class="deactivated">Jan</td>
-                        <td class="deactivated">Feb</td>
-                        <td class="activated">Mar</td>
-                        <td class="activated">Apr</td>
-                        <td class="activated">May</td>
-                        <td class="activated">Jun</td>
-                        <td class="activated">Jul</td>
-                        <td class="activated">Aug</td>
-                        <td class="activated">Sep</td>
-                        <td class="activated">Oct</td>
-                        <td class="activated">Nov</td>
-                        <td class="deactivated">Dec</td>
-                    </tr>
-                    <tr class="month-labels">
-                        <td>Jan</td><td>Feb</td><td>Mar</td><td>Apr</td><td>May</td><td>Jun</td>
-                        <td>Jul</td><td>Aug</td><td>Sep</td><td>Oct</td><td>Nov</td><td>Dec</td>
-                    </tr>
-                </table>
+            <div class="months-grid" data-region="coast">
+                <div class="month-pill is-offseason"><span class="month-en">Jan</span><span class="month-ar">كانون الثاني</span></div>
+                <div class="month-pill is-offseason"><span class="month-en">Feb</span><span class="month-ar">شباط</span></div>
+                <div class="month-pill is-recommended"><span class="month-en">Mar</span><span class="month-ar">آذار</span></div>
+                <div class="month-pill is-recommended"><span class="month-en">Apr</span><span class="month-ar">نيسان</span></div>
+                <div class="month-pill is-recommended"><span class="month-en">May</span><span class="month-ar">أيار</span></div>
+                <div class="month-pill is-recommended"><span class="month-en">Jun</span><span class="month-ar">حزيران</span></div>
+                <div class="month-pill is-recommended"><span class="month-en">Jul</span><span class="month-ar">تموز</span></div>
+                <div class="month-pill is-recommended"><span class="month-en">Aug</span><span class="month-ar">آب</span></div>
+                <div class="month-pill is-recommended"><span class="month-en">Sep</span><span class="month-ar">أيلول</span></div>
+                <div class="month-pill is-recommended"><span class="month-en">Oct</span><span class="month-ar">تشرين الأول</span></div>
+                <div class="month-pill is-recommended"><span class="month-en">Nov</span><span class="month-ar">تشرين الثاني</span></div>
+                <div class="month-pill is-offseason"><span class="month-en">Dec</span><span class="month-ar">كانون الأول</span></div>
             </div>
-        </section>
-        <div class="seasonal-advice-box">
+            <div class="seasonal-advice-box">
                 <div class="advice-column pros">
                     <h4>Why visit in Active Months (Mar–Nov)?</h4>
                     <p>Spring and summer bring vibrant outdoor café culture, lively rooftop nightlife, beach clubs, and perfect walking weather along the Corniche without oppressive humidity.</p>
                 </div>
                 <div class="advice-column cons">
                     <h4>What to expect in Non-Ideal Months (Dec–Feb)?</h4>
-                    <p><strong>The Trade-offs:</strong> Cool, rainy winter weather with occasional Mediterranean storms. Outdoor rooftop venues close, and beach activities are entirely paused. 
-                    <br><br><em>The Silver Lining:</em> Beirut remains fully active culturally with indoor museums, top-tier restaurants, and cozy indoor social spots with zero tourist crowds.</p>
+                    <p>Cool, rainy winter weather with occasional Mediterranean storms, though museums and indoor dining remain lively.</p>
                 </div>
-            </div>
-
-        <!-- 5. Map Section -->
-        <section class="map-section">
-            <h2>Beirut Activity Map</h2>
-            <div class="map-container">
-                <!-- Embedded Google Map or image placeholder -->
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d53065.73356024976!2d35.47895245!3d33.8889138!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x151f17215880a78f%3A0x729182bae9983b63!2sBeirut%2C%20Lebanon!5e0!3m2!1sen!2sus!4v1700000000000" 
-                        width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
             </div>
         </section>
 
+        <section class="map-section">
+            <h2>Beirut Activity Map</h2>
+            <div class="map-frame">
+                <div class="map-compass" aria-hidden="true">
+                    <svg viewBox="0 0 64 64">
+                        <circle cx="32" cy="32" r="28" fill="none" stroke="#1B4D3E" stroke-width="1.5"/>
+                        <polygon points="32,6 37,32 32,27 27,32" fill="#B84A39"/>
+                        <polygon points="32,58 37,32 32,37 27,32" fill="#1B4D3E"/>
+                        <text x="32" y="15" text-anchor="middle" font-size="8" font-weight="700" fill="#1B4D3E">N</text>
+                    </svg>
+                </div>
+                <div class="map-container">
+                    <div
+                        id="placeMap"
+                        class="leaflet-map"
+                        data-place="Beirut"
+                        data-lat="33.8938"
+                        data-lng="35.5018"
+                        data-zoom="13"
+                        data-pins='[{"title":"Beirut Corniche","lat":33.8958,"lng":35.4735},{"title":"National Museum of Beirut","lat":33.8825,"lng":35.5159},{"title":"Gemmayzeh & Mar Mikhael","lat":33.8998,"lng":35.5194},{"title":"Beirut Souks & Downtown","lat":33.9006,"lng":35.5056},{"title":"Sursock Museum","lat":33.8953,"lng":35.5169}]'
+                    ></div>
+                </div>
+                <div class="map-border-legend">
+                    <span class="legend-item"><span class="legend-swatch legend-swatch--pin"></span>Activity Pin</span>
+                    <span class="legend-item"><span class="legend-swatch legend-swatch--focus"></span>Selected Stop</span>
+                    <span class="legend-item"><span class="legend-swatch legend-swatch--coast"></span>Coastal Corridor</span>
+                    <span class="legend-note">بيروت · 5 Sites</span>
+                </div>
+            </div>
+        </section>
     </main>
-    <button
-  type="button"
-  class="save-trip-btn"
-  data-trip-id="byblos-castle"
-  data-trip-title="Byblos Castle"
-  data-trip-city="Byblos"
-  data-trip-url="byblos.html#byblos-castle"
->
-  Save to Trip
-</button>
 
-<script src="trips.js" defer></script>
-
-    <!-- 6. Top Reviews Section (Very Bottom) -->
     <footer class="reviews-footer">
         <div class="reviews-container">
             <h2>Top Reviews for Beirut</h2>
             <div class="reviews-grid">
                 <div class="review-card">
-                    <p class="review-text">"An incredible mix of rich history, stunning seaside views, and the most welcoming people. Unforgettable food too!"</p>
+                    <p class="review-text">"An incredible mix of rich history, stunning seaside views, and welcoming people."</p>
                     <span class="reviewer">- Sarah M.</span>
                     <span class="review-stars">★★★★★</span>
                 </div>
                 <div class="review-card">
-                    <p class="review-text">"Walking along the Corniche at sunset is an absolute must-do. Beirut has so much character."</p>
+                    <p class="review-text">"Walking along the Corniche at sunset is an absolute must-do."</p>
                     <span class="reviewer">- Karim D.</span>
                     <span class="review-stars">★★★★★</span>
                 </div>
             </div>
         </div>
-    
     </footer>
-    <script src="nav.js" defer></script>
 
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="../nav.js" defer></script>
+    <script src="../place-bookmarks.js" defer></script>
+    <script src="../place-maps.js"></script>
+    <script src="month-weather.js" defer></script>
 </body>
 </html>

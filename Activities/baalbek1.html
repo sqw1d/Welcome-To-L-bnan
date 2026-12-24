@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temple of Bacchus — L'bnan</title>
+    <link rel="icon" type="image/x-icon" href="../Image/Gelato_Page_Link-removebg-preview.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Playfair+Display:wght@600;700&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+    <link rel="stylesheet" href="../navBar.css">
+    <link rel="stylesheet" href="../culture-theme.css">
+    <link rel="stylesheet" href="../Places/place-detail.css">
+    <link rel="stylesheet" href="activity-detail.css">
+</head>
+<body
+    class="lbnan-culture activity-page"
+    data-activity-id="baalbek-bacchus"
+    data-activity-title="Temple of Bacchus"
+    data-place-name="Baalbek"
+    data-place-url="Places/place3.html"
+    data-lat="34.006079"
+    data-lng="36.204038"
+    data-zoom="16"
+    data-google-maps-url="https://maps.google.com/maps/search/temple+of+bacchus/data=!4m2!3m1!1s0x1518a3d8a9180813:0x8fcdd59950533d0e"
+    data-google-reviews-url="https://maps.google.com/maps/search/temple+of+bacchus/data=!4m2!3m1!1s0x1518a3d8a9180813:0x8fcdd59950533d0e"
+    data-photos='[
+        {"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Temple%20of%20Bacchus%2C%20Baalbek%2C%20Lebanon.jpg","caption":"Monumental Roman sanctuary & Corinthian columns in Baalbek","source":"Wikimedia Commons · Temple of Bacchus"},
+        {"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Lebanon%2C%20Baalbek%2C%20Temple%20of%20Bacchus%202.jpg","caption":"Preserved peripteral stonework & stone podium","source":"Wikimedia Commons · Vyacheslav Argenberg"},
+        {"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Bacchus%20temple%20in%20Baalbek.jpg","caption":"Carved portals and sanctuary interior details","source":"Wikimedia Commons · Bacchus Temple"}
+    ]'
+    data-google-reviews='[
+        {"author":"Fadi H.","rating":"★★★★★","date":"2 months ago","text":"Better preserved than almost any Roman temple I have seen—the scale of the doorways and columns is unreal."},
+        {"author":"Elena M.","rating":"★★★★★","date":"4 months ago","text":"Standing inside the sanctuary feels like stepping into another era. Bring water and sun protection."},
+        {"author":"Rami T.","rating":"★★★★★","date":"6 months ago","text":"Pair it with the Temple of Jupiter right beside it and allow plenty of time for photos."}
+    ]'
+>
+    <nav class="site-nav" aria-label="Main navigation">
+        <a href="../home.html" class="nav-brand">
+            <img src="../Image/Gelato_Page_Link-removebg-preview.png" alt="L'bnan logo" class="nav-logo">
+            <span>L'bnan</span>
+        </a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation">&#9776;</button>
+        <ul class="nav-links" id="navMenu">
+            <li><a href="../home.html">Home</a></li>
+            <li><a href="../history.html">History</a></li>
+            <li><a href="../places.html" class="active">Places</a></li>
+            <li><a href="../animation.html">Animation</a></li>
+            <li><a href="../aboutUs.html">About Us</a></li>
+            <li><a href="../contactUs.html">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <main class="activity-shell">
+        <div class="activity-breadcrumb">
+            <a href="../places.html">Places</a>
+            <span>/</span>
+            <a href="../Places/place3.html">Baalbek</a>
+            <span>/</span>
+            <span>Temple of Bacchus</span>
+        </div>
+
+        <section class="activity-hero-frame lbnan-tile-band" aria-label="Activity overview and photo gallery">
+            <div class="activity-hero-info">
+                <p class="activity-arabic">معبد باخوس · قلعة بعلبك</p>
+                <h1>Temple of Bacchus</h1>
+                <p class="activity-place-tag">Baalbek · Bekaa Valley Sanctuary</p>
+                <p class="activity-lead">
+                    One of the best-preserved Roman temples in the world, celebrated for its towering Corinthian columns, intricate reliefs, and monumental entrance portal.
+                </p>
+
+                <div class="activity-meta-row">
+                    <div class="activity-badge-rating">
+                        <span class="stars">★★★★★</span>
+                        <strong>5.0</strong>
+                        <span>(Google &amp; Local)</span>
+                    </div>
+                    <button
+                        type="button"
+                        class="bookmark-btn"
+                        data-activity-id="baalbek-bacchus"
+                        data-activity-title="Temple of Bacchus"
+                        data-place-name="Baalbek"
+                        data-place-url="Activities/baalbek1.html"
+                    >
+                        Bookmark
+                    </button>
+                    <a
+                        id="heroGoogleMapsLink"
+                        class="gmaps-pill-link"
+                        href="https://maps.google.com/maps/search/temple+of+bacchus/data=!4m2!3m1!1s0x1518a3d8a9180813:0x8fcdd59950533d0e"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Open in Google Maps ↗
+                    </a>
+                </div>
+            </div>
+
+            <aside class="vertical-gallery" aria-label="Temple of Bacchus gallery">
+                <div class="gallery-header">
+                    <span>Review Gallery</span>
+                    <span id="galleryCounter">1 / 3</span>
+                </div>
+                <button type="button" id="galleryStageBtn" class="gallery-stage" title="Click for next photo">
+                    <img id="galleryActiveImg" src="https://commons.wikimedia.org/wiki/Special:FilePath/Temple%20of%20Bacchus%2C%20Baalbek%2C%20Lebanon.jpg" alt="Temple of Bacchus columns and sanctuary in Baalbek">
+                </button>
+                <div class="gallery-caption-box">
+                    <p id="galleryCaption">Monumental Roman sanctuary &amp; Corinthian columns in Baalbek</p>
+                    <small id="gallerySource">Wikimedia Commons · Temple of Bacchus</small>
+                </div>
+                <div id="galleryThumbs" class="gallery-thumbs" role="tablist" aria-label="Select photo"></div>
+            </aside>
+        </section>
+
+        <section class="activity-card-section lbnan-tile-band">
+            <div class="section-heading-row">
+                <h2>Things to Do at Temple of Bacchus</h2>
+                <span class="section-arabic-tag">أبرز الأنشطة</span>
+            </div>
+            <ul class="things-to-do-list">
+                <li><strong>Portal &amp; Relief Inspection:</strong> Study the carved lintels, stone moldings, and framing along the main sanctuary doorway.</li>
+                <li><strong>Colonnade Perspective:</strong> Walk along the outer peristyle to appreciate the height of the columns against the Bekaa sky.</li>
+                <li><strong>Inner Cella Exploration:</strong> Step inside to view the wall niches and vaulted proportions that survived centuries of earthquakes.</li>
+                <li><strong>Complex Circuit:</strong> Continue directly to the Temple of Jupiter and Great Court inside the acropolis.</li>
+            </ul>
+        </section>
+
+        <section class="map-section">
+            <div class="section-heading-row">
+                <h2>Exact Pin Location</h2>
+                <a
+                    id="mapGoogleMapsLink"
+                    class="gmaps-inline-link"
+                    href="https://maps.google.com/maps/search/temple+of+bacchus/data=!4m2!3m1!1s0x1518a3d8a9180813:0x8fcdd59950533d0e"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Directions on Google Maps ↗
+                </a>
+            </div>
+            <div class="map-frame">
+                <div class="map-compass" aria-hidden="true">
+                    <svg viewBox="0 0 64 64">
+                        <circle cx="32" cy="32" r="28" fill="none" stroke="#1B4D3E" stroke-width="1.5"/>
+                        <polygon points="32,6 37,32 32,27 27,32" fill="#B84A39"/>
+                        <polygon points="32,58 37,32 32,37 27,32" fill="#1B4D3E"/>
+                        <text x="32" y="15" text-anchor="middle" font-size="8" font-weight="700" fill="#1B4D3E">N</text>
+                    </svg>
+                </div>
+                <div class="map-container">
+                    <div id="activityMap" class="leaflet-map"></div>
+                </div>
+                <div class="map-border-legend">
+                    <span class="legend-item"><span class="legend-swatch legend-swatch--pin"></span>Temple of Bacchus Pin</span>
+                    <span class="legend-item"><span class="legend-swatch legend-swatch--coast"></span>34.0061° N, 36.2040° E</span>
+                    <span class="legend-note">معبد باخوس</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="activity-card-section reviews-section lbnan-tile-band">
+            <div class="reviews-tabs-bar" role="tablist" aria-label="Reviews source">
+                <button type="button" id="tabGoogleReviews" class="review-tab-btn is-active" role="tab" aria-selected="true">
+                    Google Reviews <span id="googleCountBadge">3</span>
+                </button>
+                <button type="button" id="tabUserReviews" class="review-tab-btn" role="tab" aria-selected="false">
+                    Website User Reviews <span id="userCountBadge">0</span>
+                </button>
+            </div>
+
+            <div id="panelGoogleReviews" class="review-panel" role="tabpanel">
+                <div class="reviews-external-bar">
+                    <span>Showing curated highlights. Open Google Maps for live review photos.</span>
+                    <a
+                        id="googleReviewsExternalLink"
+                        class="gmaps-inline-link"
+                        href="https://maps.google.com/maps/search/temple+of+bacchus/data=!4m2!3m1!1s0x1518a3d8a9180813:0x8fcdd59950533d0e"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Read All Google Maps Reviews ↗
+                    </a>
+                </div>
+                <div id="googleReviewsList" class="reviews-stack"></div>
+            </div>
+
+            <div id="panelUserReviews" class="review-panel" role="tabpanel" hidden>
+                <div id="userReviewsList" class="reviews-stack"></div>
+
+                <form id="addUserReviewForm" class="add-review-form">
+                    <h3>Add Your Website Review</h3>
+                    <div class="form-grid">
+                        <label>
+                            Your Name
+                            <input type="text" id="reviewerName" required maxlength="60" placeholder="e.g. Maya K.">
+                        </label>
+                        <label>
+                            Rating
+                            <select id="reviewerRating">
+                                <option value="5">★★★★★ (5/5)</option>
+                                <option value="4">★★★★☆ (4/5)</option>
+                                <option value="3">★★★☆☆ (3/5)</option>
+                                <option value="2">★★☆☆☆ (2/5)</option>
+                                <option value="1">★☆☆☆☆ (1/5)</option>
+                            </select>
+                        </label>
+                    </div>
+                    <label>
+                        Your Review
+                        <textarea id="reviewerText" rows="3" required maxlength="500" placeholder="Share your experience at the Temple of Bacchus..."></textarea>
+                    </label>
+                    <button type="submit" class="submit-review-btn">Post Website Review</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="../nav.js" defer></script>
+    <script src="../place-bookmarks.js" defer></script>
+    <script src="activity-detail.js"></script>
+</body>
+</html>

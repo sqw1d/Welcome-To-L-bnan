@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temple of Jupiter — L'bnan</title>
+    <link rel="icon" type="image/x-icon" href="../Image/Gelato_Page_Link-removebg-preview.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Playfair+Display:wght@600;700&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+    <link rel="stylesheet" href="../navBar.css">
+    <link rel="stylesheet" href="../culture-theme.css">
+    <link rel="stylesheet" href="../Places/place-detail.css">
+    <link rel="stylesheet" href="activity-detail.css">
+</head>
+<body
+    class="lbnan-culture activity-page"
+    data-activity-id="baalbek-jupiter"
+    data-activity-title="Temple of Jupiter"
+    data-place-name="Baalbek"
+    data-place-url="Places/place3.html"
+    data-lat="34.0067"
+    data-lng="36.2033"
+    data-zoom="16"
+    data-google-maps-url="https://maps.google.com/maps/search/temple+of+jupiter/data=!4m2!3m1!1s0x1518a162046791fd:0xd0a51f865eff6c14"
+    data-google-reviews-url="https://maps.google.com/maps/search/temple+of+jupiter/data=!4m2!3m1!1s0x1518a162046791fd:0xd0a51f865eff6c14"
+    data-photos='[
+        {"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Baalbek%20-%20temple%20of%20Jupiter.jpg","caption":"Six towering Corinthian columns & entablature of the Temple of Jupiter","source":"Wikimedia Commons · Eusebius"},
+        {"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Baalbeck_Temple.jpg","caption":"Remaining columns rising above the Baalbek acropolis","source":"Wikimedia Commons · Baalbeck Temple"},
+        {"src":"https://commons.wikimedia.org/wiki/Special:FilePath/Lebanon%2C%20Baalbek%2C%20Temple%20of%20Jupiter.jpg","caption":"Monumental Roman sanctuary in the Bekaa Valley","source":"Wikimedia Commons · Vyacheslav Argenberg"}
+    ]'
+    data-google-reviews='[
+        {"author":"Walid N.","rating":"★★★★★","date":"2 months ago","text":"Six columns still standing with the architrave intact—hard to grasp their height until you stand right underneath."},
+        {"author":"Hannah K.","rating":"★★★★★","date":"4 months ago","text":"The engineering of the podium and colossal stone blocks makes this the headline sight of Baalbek."},
+        {"author":"Samir A.","rating":"★★★★☆","date":"6 months ago","text":"Arrive early for softer light across the columns and less heat on the open courtyard."}
+    ]'
+>
+    <nav class="site-nav" aria-label="Main navigation">
+        <a href="../home.html" class="nav-brand">
+            <img src="../Image/Gelato_Page_Link-removebg-preview.png" alt="L'bnan logo" class="nav-logo">
+            <span>L'bnan</span>
+        </a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation">&#9776;</button>
+        <ul class="nav-links" id="navMenu">
+            <li><a href="../home.html">Home</a></li>
+            <li><a href="../history.html">History</a></li>
+            <li><a href="../places.html" class="active">Places</a></li>
+            <li><a href="../animation.html">Animation</a></li>
+            <li><a href="../aboutUs.html">About Us</a></li>
+            <li><a href="../contactUs.html">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <main class="activity-shell">
+        <div class="activity-breadcrumb">
+            <a href="../places.html">Places</a>
+            <span>/</span>
+            <a href="../Places/place3.html">Baalbek</a>
+            <span>/</span>
+            <span>Temple of Jupiter</span>
+        </div>
+
+        <section class="activity-hero-frame lbnan-tile-band" aria-label="Activity overview and photo gallery">
+            <div class="activity-hero-info">
+                <p class="activity-arabic">معبد جوبيتر · أعمدة بعلبك العملاقة</p>
+                <h1>Temple of Jupiter</h1>
+                <p class="activity-place-tag">Baalbek · Acropolis Sanctuary</p>
+                <p class="activity-lead">
+                    A colossal Roman temple raised on a massive stone podium, famed for six surviving Corinthian columns—among the tallest classical shafts ever erected—still crowned by entablature blocks.
+                </p>
+
+                <div class="activity-meta-row">
+                    <div class="activity-badge-rating">
+                        <span class="stars">★★★★★</span>
+                        <strong>4.9</strong>
+                        <span>(Google &amp; Local)</span>
+                    </div>
+                    <button
+                        type="button"
+                        class="bookmark-btn"
+                        data-activity-id="baalbek-jupiter"
+                        data-activity-title="Temple of Jupiter"
+                        data-place-name="Baalbek"
+                        data-place-url="Activities/baalbek2.html"
+                    >
+                        Bookmark
+                    </button>
+                    <a
+                        id="heroGoogleMapsLink"
+                        class="gmaps-pill-link"
+                        href="https://maps.google.com/maps/search/temple+of+jupiter/data=!4m2!3m1!1s0x1518a162046791fd:0xd0a51f865eff6c14"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Open in Google Maps ↗
+                    </a>
+                </div>
+            </div>
+
+            <aside class="vertical-gallery" aria-label="Temple of Jupiter gallery">
+                <div class="gallery-header">
+                    <span>Review Gallery</span>
+                    <span id="galleryCounter">1 / 3</span>
+                </div>
+                <button type="button" id="galleryStageBtn" class="gallery-stage" title="Click for next photo">
+                    <img id="galleryActiveImg" src="https://commons.wikimedia.org/wiki/Special:FilePath/Baalbek%20-%20temple%20of%20Jupiter.jpg" alt="Six towering Corinthian columns of the Temple of Jupiter in Baalbek">
+                </button>
+                <div class="gallery-caption-box">
+                    <p id="galleryCaption">Six towering Corinthian columns &amp; entablature of the Temple of Jupiter</p>
+                    <small id="gallerySource">Wikimedia Commons · Eusebius</small>
+                </div>
+                <div id="galleryThumbs" class="gallery-thumbs" role="tablist" aria-label="Select photo"></div>
+            </aside>
+        </section>
+
+        <section class="activity-card-section lbnan-tile-band">
+            <div class="section-heading-row">
+                <h2>Things to Do at Temple of Jupiter</h2>
+                <span class="section-arabic-tag">أبرز الأنشطة</span>
+            </div>
+            <ul class="things-to-do-list">
+                <li><strong>Six-Column Overlook:</strong> Frame the surviving columns against the surrounding Bekaa mountains from the Great Court steps.</li>
+                <li><strong>Podium &amp; Masonry Check:</strong> Inspect the monumental foundation blocks supporting the elevated sanctuary platform.</li>
+                <li><strong>Hexagonal &amp; Great Courts:</strong> Trace the ceremonial processional axis leading up from the entrance propylaea.</li>
+                <li><strong>Temple of Bacchus Pairing:</strong> Cross to the neighboring sanctuary for a closer look at intact portal carvings.</li>
+            </ul>
+        </section>
+
+        <section class="map-section">
+            <div class="section-heading-row">
+                <h2>Exact Pin Location</h2>
+                <a
+                    id="mapGoogleMapsLink"
+                    class="gmaps-inline-link"
+                    href="https://maps.google.com/maps/search/temple+of+jupiter/data=!4m2!3m1!1s0x1518a162046791fd:0xd0a51f865eff6c14"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Directions on Google Maps ↗
+                </a>
+            </div>
+            <div class="map-frame">
+                <div class="map-compass" aria-hidden="true">
+                    <svg viewBox="0 0 64 64">
+                        <circle cx="32" cy="32" r="28" fill="none" stroke="#1B4D3E" stroke-width="1.5"/>
+                        <polygon points="32,6 37,32 32,27 27,32" fill="#B84A39"/>
+                        <polygon points="32,58 37,32 32,37 27,32" fill="#1B4D3E"/>
+                        <text x="32" y="15" text-anchor="middle" font-size="8" font-weight="700" fill="#1B4D3E">N</text>
+                    </svg>
+                </div>
+                <div class="map-container">
+                    <div id="activityMap" class="leaflet-map"></div>
+                </div>
+                <div class="map-border-legend">
+                    <span class="legend-item"><span class="legend-swatch legend-swatch--pin"></span>Temple of Jupiter Pin</span>
+                    <span class="legend-item"><span class="legend-swatch legend-swatch--coast"></span>34.0067° N, 36.2033° E</span>
+                    <span class="legend-note">معبد جوبيتر</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="activity-card-section reviews-section lbnan-tile-band">
+            <div class="reviews-tabs-bar" role="tablist" aria-label="Reviews source">
+                <button type="button" id="tabGoogleReviews" class="review-tab-btn is-active" role="tab" aria-selected="true">
+                    Google Reviews <span id="googleCountBadge">3</span>
+                </button>
+                <button type="button" id="tabUserReviews" class="review-tab-btn" role="tab" aria-selected="false">
+                    Website User Reviews <span id="userCountBadge">0</span>
+                </button>
+            </div>
+
+            <div id="panelGoogleReviews" class="review-panel" role="tabpanel">
+                <div class="reviews-external-bar">
+                    <span>Showing curated highlights. Open Google Maps for live review photos.</span>
+                    <a
+                        id="googleReviewsExternalLink"
+                        class="gmaps-inline-link"
+                        href="https://maps.google.com/maps/search/temple+of+jupiter/data=!4m2!3m1!1s0x1518a162046791fd:0xd0a51f865eff6c14"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Read All Google Maps Reviews ↗
+                    </a>
+                </div>
+                <div id="googleReviewsList" class="reviews-stack"></div>
+            </div>
+
+            <div id="panelUserReviews" class="review-panel" role="tabpanel" hidden>
+                <div id="userReviewsList" class="reviews-stack"></div>
+
+                <form id="addUserReviewForm" class="add-review-form">
+                    <h3>Add Your Website Review</h3>
+                    <div class="form-grid">
+                        <label>
+                            Your Name
+                            <input type="text" id="reviewerName" required maxlength="60" placeholder="e.g. Maya K.">
+                        </label>
+                        <label>
+                            Rating
+                            <select id="reviewerRating">
+                                <option value="5">★★★★★ (5/5)</option>
+                                <option value="4">★★★★☆ (4/5)</option>
+                                <option value="3">★★★☆☆ (3/5)</option>
+                                <option value="2">★★☆☆☆ (2/5)</option>
+                                <option value="1">★☆☆☆☆ (1/5)</option>
+                            </select>
+                        </label>
+                    </div>
+                    <label>
+                        Your Review
+                        <textarea id="reviewerText" rows="3" required maxlength="500" placeholder="Share your experience at the Temple of Jupiter..."></textarea>
+                    </label>
+                    <button type="submit" class="submit-review-btn">Post Website Review</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="../nav.js" defer></script>
+    <script src="../place-bookmarks.js" defer></script>
+    <script src="activity-detail.js"></script>
+</body>
+</html>
